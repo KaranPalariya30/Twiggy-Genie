@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5544:5432"
     volumes:
       - twiggy_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -15,12 +15,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
-  redis:
-    image: redis:7-alpine
-    container_name: twiggy-redis
-    ports:
-      - "6379:6379"
 
 volumes:
   twiggy_pgdata:
