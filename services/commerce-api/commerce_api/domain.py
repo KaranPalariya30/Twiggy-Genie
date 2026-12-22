@@ -17,3 +17,19 @@ class Allergen(StrEnum):
     TREE_NUT = "tree_nut"
     EGG = "egg"
     SHELLFISH = "shellfish"
+
+
+_ALLERGEN_ALIASES = {
+    "peanuts": "peanut",
+    "tree nut": "tree_nut",
+    "tree nuts": "tree_nut",
+    "tree_nuts": "tree_nut",
+    "eggs": "egg",
+    "soya": "soy",
+}
+
+
+def normalize_allergen(value: str) -> Allergen:
+    """Map a spelling to a known allergen. Unknown values raise ValueError (fail closed)."""
+    cleaned = value.strip().lower()
+    return Allergen(_ALLERGEN_ALIASES.get(cleaned, cleaned))
