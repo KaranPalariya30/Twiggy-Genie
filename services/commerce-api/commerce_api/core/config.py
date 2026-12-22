@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +19,16 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     database_url: SecretStr
+    jwt_secret: SecretStr
+    access_token_expire_minutes: int = Field(default=60, gt=0)
+
+    @field_validator("jwt_secret")
+    @classmethod
+    def strong_secret(cls, value: SecretStr) -> SecretStr:
+        secret = value.get_secret_value()
+        if len(secret) < 32 or secret.lower().startswith(("change", "replace")):
+            raise ValueError("JWT_SECRET must be a random string of at least 32 characters")
+        return value
 
 
 @lru_cache

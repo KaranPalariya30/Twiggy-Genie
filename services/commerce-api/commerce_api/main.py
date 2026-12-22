@@ -1,9 +1,10 @@
 from fastapi import FastAPI
 
-from commerce_api.api.routes import health
+from commerce_api.api.routes import auth, health
 
 app = FastAPI(title="Twiggy Commerce API", version="0.1.0")
 app.include_router(health.router)
+app.include_router(auth.router)
 
 
 @app.post("/api/eval/token", tags=["evaluation"])

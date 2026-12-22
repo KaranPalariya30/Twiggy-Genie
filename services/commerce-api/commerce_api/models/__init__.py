@@ -2,4 +2,6 @@
 
 from commerce_api.models.catalog import Dish, Restaurant
 
-__all__ = ["Dish", "Restaurant"]
+from commerce_api.models.user import User, UserProfile
+
+__all__ = ["Dish", "Restaurant", "User", "UserProfile"]

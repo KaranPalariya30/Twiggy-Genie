@@ -9,6 +9,13 @@ class VegType(StrEnum):
     NONVEG = "nonveg"
 
 
+class Diet(StrEnum):
+    VEG = "veg"
+    JAIN = "jain"
+    EGGETARIAN = "eggetarian"
+    NONVEG = "nonveg"
+
+
 class Allergen(StrEnum):
     DAIRY = "dairy"
     GLUTEN = "gluten"
