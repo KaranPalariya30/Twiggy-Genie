@@ -16,6 +16,25 @@ class Diet(StrEnum):
     NONVEG = "nonveg"
 
 
+class City(StrEnum):
+    BENGALURU = "Bengaluru"
+    CHENNAI = "Chennai"
+    DELHI = "Delhi"
+    HYDERABAD = "Hyderabad"
+    MUMBAI = "Mumbai"
+    PUNE = "Pune"
+
+
+_CITY_ALIASES = {"bangalore": "bengaluru", "new delhi": "delhi", "bombay": "mumbai"}
+
+
+def normalize_city(value: str) -> City:
+    """Map a spelling to a served city. Unknown cities raise ValueError."""
+    cleaned = value.strip().lower()
+    cleaned = _CITY_ALIASES.get(cleaned, cleaned)
+    return City(cleaned.title())
+
+
 class Allergen(StrEnum):
     DAIRY = "dairy"
     GLUTEN = "gluten"

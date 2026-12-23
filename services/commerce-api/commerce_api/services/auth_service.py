@@ -1,10 +1,12 @@
+import uuid
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from commerce_api.core.security import DUMMY_HASH, hash_password, verify_password
 from commerce_api.models import User, UserProfile
-from commerce_api.schemas.profile import RegisterRequest
+from commerce_api.schemas.profile import EvalTokenRequest, RegisterRequest
 
 
 class EmailAlreadyRegistered(Exception):
@@ -30,6 +32,23 @@ def register_user(db: Session, data: RegisterRequest) -> User:
         if "uq_users_email" in str(exc.orig):
             raise EmailAlreadyRegistered from None
         raise
+    return user
+
+
+def create_eval_user(db: Session, data: EvalTokenRequest) -> User:
+    """A fresh, password-less user for one test run. It cannot use /auth/login."""
+    user = User(
+        email=f"eval-{uuid.uuid4().hex}@eval.example.com",
+        password_hash=None,
+        profile=UserProfile(
+            diet=data.diet.value,
+            allergens=data.allergens,
+            city=data.city,
+            budget=data.budget,
+        ),
+    )
+    db.add(user)
+    db.commit()
     return user
 
 

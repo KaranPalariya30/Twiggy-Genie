@@ -17,7 +17,7 @@ def _find_env_file() -> Path | None:
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file_encoding="utf-8-sig", extra="ignore")
 
-    app_env: str = "development"
+    app_env: str = "production"  # fail closed if APP_ENV is not set
     database_url: SecretStr
     jwt_secret: SecretStr
     access_token_expire_minutes: int = Field(default=60, gt=0)
@@ -29,6 +29,10 @@ class Settings(BaseSettings):
         if len(secret) < 32 or secret.lower().startswith(("change", "replace")):
             raise ValueError("JWT_SECRET must be a random string of at least 32 characters")
         return value
+
+    @property
+    def eval_endpoint_enabled(self) -> bool:
+        return self.app_env in {"development", "evaluation"}
 
 
 @lru_cache

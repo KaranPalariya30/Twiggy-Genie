@@ -1,7 +1,7 @@
 import uuid
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, ForeignKey, Numeric, String, Text
+from sqlalchemy import CheckConstraint, ForeignKey, Index, Numeric, String, Text, text
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -41,3 +41,30 @@ class UserProfile(TimestampMixin, Base):
     budget: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
 
     user: Mapped[User] = relationship(back_populates="profile")
+
+
+class Address(TimestampMixin, Base):
+    __tablename__ = "addresses"
+    __table_args__ = (
+        CheckConstraint("(lat IS NULL) = (lng IS NULL)", name="lat_lng_together"),
+        CheckConstraint("lat BETWEEN -90 AND 90", name="lat_range"),
+        CheckConstraint("lng BETWEEN -180 AND 180", name="lng_range"),
+        # At most one default address per user, enforced by the database.
+        Index(
+            "uq_addresses_one_default",
+            "user_id",
+            unique=True,
+            postgresql_where=text("is_default"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    label: Mapped[str] = mapped_column(String(40))
+    line1: Mapped[str] = mapped_column(String(200))
+    city: Mapped[str] = mapped_column(String(60))
+    lat: Mapped[float | None]
+    lng: Mapped[float | None]
+    is_default: Mapped[bool]

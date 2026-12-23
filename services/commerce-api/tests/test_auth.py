@@ -1,7 +1,6 @@
 """Integration tests: need a migrated database. Every change is rolled back."""
 
 import uuid
-from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -9,12 +8,9 @@ import jwt
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
-from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from commerce_api.core.config import get_settings
-from commerce_api.db.session import get_db, get_engine
-from commerce_api.main import app
 from commerce_api.models import User
 
 NEW_USER: dict[str, Any] = {
@@ -23,26 +19,6 @@ NEW_USER: dict[str, Any] = {
     "diet": "veg",
     "allergens": ["peanuts"],
 }
-
-
-@pytest.fixture
-def db() -> Iterator[Session]:
-    try:
-        connection = get_engine().connect()
-    except OperationalError:
-        pytest.skip("PostgreSQL is not reachable")
-    transaction = connection.begin()
-    with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
-        app.dependency_overrides[get_db] = lambda: session
-        yield session
-    app.dependency_overrides.clear()
-    transaction.rollback()
-    connection.close()
-
-
-@pytest.fixture
-def client(db: Session) -> TestClient:
-    return TestClient(app)
 
 
 def bearer(token: str) -> dict[str, str]:
