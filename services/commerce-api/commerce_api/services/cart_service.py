@@ -22,7 +22,7 @@ class CartError(Exception):
         self.detail = detail
 
 
-def _locked_cart(db: Session, user: User) -> Cart:
+def locked_cart(db: Session, user: User) -> Cart:
     """Create the cart if needed and lock it, so parallel changes run one at a time."""
     db.execute(
         insert(Cart)
@@ -65,7 +65,7 @@ def add_item(db: Session, user: User, data: AddItemRequest) -> CartResponse:
         raise CartError(404, "Dish not found")
     _check_dish(db, user, dish)
 
-    cart = _locked_cart(db, user)
+    cart = locked_cart(db, user)
     if cart.items and cart.restaurant_id != dish.restaurant_id:
         if not data.replace_cart:
             raise CartError(
@@ -86,7 +86,7 @@ def add_item(db: Session, user: User, data: AddItemRequest) -> CartResponse:
 
 
 def update_item(db: Session, user: User, item_id: uuid.UUID, quantity: int) -> CartResponse:
-    cart = _locked_cart(db, user)
+    cart = locked_cart(db, user)
     item = _find_item(cart, item_id)
     if quantity > item.quantity:
         _check_dish(db, user, item.dish)
@@ -95,13 +95,13 @@ def update_item(db: Session, user: User, item_id: uuid.UUID, quantity: int) -> C
 
 
 def remove_item(db: Session, user: User, item_id: uuid.UUID) -> CartResponse:
-    cart = _locked_cart(db, user)
+    cart = locked_cart(db, user)
     cart.items.remove(_find_item(cart, item_id))
     return _save(db, user, cart)
 
 
 def clear_cart(db: Session, user: User) -> CartResponse:
-    cart = _locked_cart(db, user)
+    cart = locked_cart(db, user)
     cart.items.clear()
     return _save(db, user, cart)
 
