@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr
     access_token_expire_minutes: int = Field(default=60, gt=0)
 
+    delivery_speed_kmph: float = Field(default=25, gt=0)
+    road_distance_factor: float = Field(default=1.3, ge=1)
+    enforce_opening_hours: bool = False  # is_open is always enforced
+
     @field_validator("jwt_secret")
     @classmethod
     def strong_secret(cls, value: SecretStr) -> SecretStr:
