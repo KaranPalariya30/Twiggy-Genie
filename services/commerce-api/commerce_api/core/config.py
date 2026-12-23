@@ -1,3 +1,4 @@
+from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
 
@@ -22,6 +23,8 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr
     access_token_expire_minutes: int = Field(default=60, gt=0)
 
+    delivery_fee: Decimal = Field(default=Decimal("0"), ge=0)
+    extra_confirmation_above: Decimal = Field(default=Decimal("2000"), gt=0)
     delivery_speed_kmph: float = Field(default=25, gt=0)
     road_distance_factor: float = Field(default=1.3, ge=1)
     enforce_opening_hours: bool = False  # is_open is always enforced

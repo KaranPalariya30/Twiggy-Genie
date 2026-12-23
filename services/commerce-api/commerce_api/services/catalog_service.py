@@ -51,6 +51,21 @@ def resolve_location(db: Session, user: User, city: str | None) -> Location | No
     return None if lat is None else Location(wanted, lat, lng, "city_centre")
 
 
+def delivery_check(
+    db: Session, user: User, restaurant: Restaurant
+) -> tuple[list[str], int | None]:
+    """Why this restaurant cannot take the user's order, and the travel time to it."""
+    location = resolve_location(db, user, None if user.profile.city else restaurant.city)
+    reasons: list[str] = []
+    if not is_accepting_orders(restaurant.is_open, restaurant.opens_at, restaurant.closes_at):
+        reasons.append("restaurant is closed")
+    if location is None or location.city != restaurant.city:
+        reasons.append("restaurant does not deliver to your city")
+        return reasons, None
+    km = distance_km(location.lat, location.lng, restaurant.lat, restaurant.lng)
+    return reasons, travel_minutes(km)
+
+
 def _dish_filters(user: User, query: SearchQuery | MenuQuery) -> list[ColumnElement[bool]]:
     # The profile rules always apply. Request filters can only narrow them.
     filters = [allowed_dish_conditions(user.profile)]
@@ -124,13 +139,7 @@ def get_menu(db: Session, user: User, restaurant_id: str, query: MenuQuery) -> M
     restaurant = db.get(Restaurant, restaurant_id)
     if restaurant is None:
         raise RestaurantNotFound
-    location = resolve_location(db, user, None if user.profile.city else restaurant.city)
-    in_city = location is not None and location.city == restaurant.city
-    travel = (
-        travel_minutes(distance_km(location.lat, location.lng, restaurant.lat, restaurant.lng))
-        if location is not None and in_city
-        else None
-    )
+    reasons, travel = delivery_check(db, user, restaurant)
 
     filters = _dish_filters(user, query)
     if query.max_eta is not None:
@@ -140,12 +149,6 @@ def get_menu(db: Session, user: User, restaurant_id: str, query: MenuQuery) -> M
         .where(Dish.restaurant_id == restaurant_id, *filters)
         .order_by(Dish.rating.desc(), Dish.price, Dish.id)
     ).all()
-
-    reasons: list[str] = []
-    if not is_accepting_orders(restaurant.is_open, restaurant.opens_at, restaurant.closes_at):
-        reasons.append("restaurant is closed")
-    if not in_city:
-        reasons.append("restaurant does not deliver to your city")
 
     return MenuResponse(
         restaurant_id=restaurant.id,
