@@ -44,3 +44,17 @@ class OrderResponse(BaseModel):
     eta_minutes: int
     created_at: datetime
     items: list[OrderLine]
+
+
+class TimelineEntry(BaseModel):
+    status: str
+    at: datetime
+
+
+class TrackingResponse(BaseModel):
+    order_id: uuid.UUID
+    status: str
+    timeline: list[TimelineEntry]
+    estimated_delivery_at: datetime | None  # None once cancelled
+    can_cancel: bool
+    simulated: bool = True

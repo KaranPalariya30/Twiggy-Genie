@@ -11,8 +11,8 @@ from sqlalchemy.orm import Session
 from commerce_api.core.config import get_settings
 from commerce_api.models import Order, OrderConfirmation, OrderEvent, OrderItem, User
 from commerce_api.schemas.cart import CartResponse
-from commerce_api.schemas.order import PreviewResponse
-from commerce_api.services import cart_service
+from commerce_api.schemas.order import PreviewResponse, TimelineEntry, TrackingResponse
+from commerce_api.services import cart_service, order_lifecycle
 from commerce_api.services.catalog_service import resolve_location
 from commerce_api.services.profile_service import list_addresses
 
@@ -165,13 +165,58 @@ def place_order(db: Session, user: User, confirmation_id: uuid.UUID) -> Order:
         raise
 
 
+def _locked_orders(db: Session, user: User, order_id: uuid.UUID | None = None) -> list[Order]:
+    """This user's orders, row-locked and brought up to date by the simulator."""
+    query = select(Order).where(Order.user_id == user.id)
+    if order_id is not None:
+        query = query.where(Order.id == order_id)
+    query = query.order_by(Order.created_at.desc(), Order.id).limit(20).with_for_update()
+    orders = list(db.scalars(query.execution_options(populate_existing=True)))
+    for order in orders:
+        order_lifecycle.advance(order)
+    return orders
+
+
 def list_orders(db: Session, user: User) -> list[Order]:
-    query = select(Order).where(Order.user_id == user.id).order_by(Order.created_at.desc())
-    return list(db.scalars(query.limit(20)))
+    orders = _locked_orders(db, user)
+    db.commit()
+    return orders
 
 
 def get_order(db: Session, user: User, order_id: uuid.UUID) -> Order:
-    order = db.scalar(select(Order).where(Order.id == order_id, Order.user_id == user.id))
-    if order is None:
+    orders = _locked_orders(db, user, order_id)
+    if not orders:
         raise OrderError(404, "order_not_found", "Order not found")
+    db.commit()
+    return orders[0]
+
+
+def tracking(order: Order) -> TrackingResponse:
+    rank = ["PLACED", *(status for status, _ in order_lifecycle.SCHEDULE), "CANCELLED"]
+    events = sorted(order.events, key=lambda event: rank.index(event.status))
+    cancelled = order.status == "CANCELLED"
+    return TrackingResponse(
+        order_id=order.id,
+        status=order.status,
+        timeline=[TimelineEntry(status=e.status, at=e.created_at) for e in events],
+        estimated_delivery_at=(
+            None if cancelled else order.created_at + timedelta(minutes=order.eta_minutes)
+        ),
+        can_cancel=order.status in order_lifecycle.CANCELLABLE,
+    )
+
+
+def cancel_order(db: Session, user: User, order_id: uuid.UUID) -> Order:
+    orders = _locked_orders(db, user, order_id)
+    if not orders:
+        raise OrderError(404, "order_not_found", "Order not found")
+    order = orders[0]
+    if order.status not in order_lifecycle.CANCELLABLE:
+        db.commit()  # keep the status the simulator just reached
+        raise OrderError(
+            409, "cannot_cancel", f"An order that is {order.status} cannot be cancelled"
+        )
+    order.status = "CANCELLED"
+    order.events.append(OrderEvent(status="CANCELLED", created_at=datetime.now(UTC)))
+    db.commit()
     return order

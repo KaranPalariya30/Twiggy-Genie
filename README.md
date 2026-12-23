@@ -31,18 +31,25 @@ twiggy-genie/
 └── scripts/                   # Dataset import and developer utilities
 ```
 
-## Quick start (scaffold)
+## Quick start (Windows PowerShell)
 
-1. Copy `.env.example` to `.env` and set secrets.
-2. Start local dependencies: `docker compose -f infra/docker-compose.yml up -d`.
-3. Set up the Python environments for each service using the `pyproject.toml` files.
-4. Start the commerce API, MCP server and web app using the commands documented in their respective directories.
+Needs Python 3.11+ and Docker Desktop. Run from the repository root.
 
-The initial scaffold intentionally separates the commerce API, MCP transport and agent policy layer. The MCP server should call the commerce service rather than reaching into its database directly.
+```powershell
+Copy-Item .env.example .env   # then set JWT_SECRET to a long random value
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e "services/commerce-api[dev]" -e "services/mcp-server[dev]" -e "services/agent[dev]"
+docker compose -f infra/docker-compose.yml up -d
+alembic -c services/commerce-api/alembic.ini upgrade head
+python -m scripts.import_dataset.seed_database   # dataset files must be in data\raw
+pytest
+uvicorn commerce_api.main:app --reload            # API docs at http://127.0.0.1:8000/docs
+```
 
 ## Test-token contract
 
-The evaluation token endpoint will be:
+The evaluation token endpoint:
 
 ```http
 POST /api/eval/token
@@ -56,7 +63,7 @@ Content-Type: application/json
 }
 ```
 
-It will create a fresh user profile and return `{"token": "..."}`. This endpoint is reserved for evaluation/development and must be disabled or protected in production.
+It creates a fresh user profile and return `{"token": "..."}`. This endpoint is reserved for evaluation/development and is disabled unless `APP_ENV` is `development` or `evaluation`.
 
 ## Order safety contract
 
@@ -69,17 +76,14 @@ It will create a fresh user profile and return `{"token": "..."}`. This endpoint
 
 ## Dataset
 
-Download the dataset from the URL in the project brief and place the extracted files under `data/raw/`. Do not commit the raw dataset unless its license and repository size permit it. See `scripts/import_dataset/` for the planned importer.
+Download the dataset from the URL in the project brief and place the extracted files under `data/raw/`. Do not commit the raw dataset unless its license and repository size permit it. Import it with `scripts/import_dataset/`.
 
 ## Development status
 
-This repository is an initial project scaffold. API routes, MCP tools, agent execution, database migrations, dataset ingestion and evaluations are planned modules, not yet implemented. Update this section as each milestone is completed.
-
-## Suggested milestones
-
-- [ ] M1 — Auth, user profile and database schema
-- [ ] M2 — Restaurant/menu search, ETA, cart and order simulator
-- [ ] M3 — Authenticated MCP server and typed tool contracts
-- [ ] M4 — Genie chat, streaming tool trace and cart preview
-- [ ] M5 — Server-enforced safety policies and confirmation flow
-- [ ] M6 — 25+ end-to-end intent evaluations
+- [x] Dataset import
+- [x] Commerce API: auth, profiles, search, menus, ETA, cart, confirmation, orders, simulator
+- [x] Server-side diet, allergen and confirmation rules
+- [ ] Authenticated MCP server
+- [ ] Genie agent
+- [ ] Web app
+- [ ] Evaluation on 25+ intents and deployment

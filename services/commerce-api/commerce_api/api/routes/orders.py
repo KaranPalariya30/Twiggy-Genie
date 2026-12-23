@@ -6,7 +6,12 @@ from sqlalchemy.orm import Session
 from commerce_api.api.deps import get_current_user
 from commerce_api.db.session import get_db
 from commerce_api.models import Order, User
-from commerce_api.schemas.order import OrderResponse, PlaceOrderRequest, PreviewResponse
+from commerce_api.schemas.order import (
+    OrderResponse,
+    PlaceOrderRequest,
+    PreviewResponse,
+    TrackingResponse,
+)
 from commerce_api.services import order_service
 
 router = APIRouter(prefix="/api/orders", tags=["orders"])
@@ -53,5 +58,29 @@ def detail(
 ) -> Order:
     try:
         return order_service.get_order(db, user, order_id)
+    except order_service.OrderError as error:
+        raise _http(error) from None
+
+
+@router.get("/{order_id}/tracking")
+def track(
+    order_id: uuid.UUID,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> TrackingResponse:
+    try:
+        return order_service.tracking(order_service.get_order(db, user, order_id))
+    except order_service.OrderError as error:
+        raise _http(error) from None
+
+
+@router.post("/{order_id}/cancel", response_model=OrderResponse)
+def cancel(
+    order_id: uuid.UUID,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> Order:
+    try:
+        return order_service.cancel_order(db, user, order_id)
     except order_service.OrderError as error:
         raise _http(error) from None

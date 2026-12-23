@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     jwt_secret: SecretStr
     access_token_expire_minutes: int = Field(default=60, gt=0)
 
+    simulator_step_seconds: int = Field(default=60, gt=0)
     confirmation_ttl_seconds: int = Field(default=300, gt=0)
     delivery_fee: Decimal = Field(default=Decimal("0"), ge=0)
     extra_confirmation_above: Decimal = Field(default=Decimal("2000"), gt=0)
