@@ -8,6 +8,7 @@ from commerce_api.models import Address, Dish, Restaurant, User
 from commerce_api.policies import allowed_dish_conditions
 from commerce_api.schemas.restaurant import (
     DishResult,
+    DishSample,
     MenuQuery,
     MenuResponse,
     RestaurantPage,
@@ -80,6 +81,17 @@ def _dish_filters(user: User, query: SearchQuery | MenuQuery) -> list[ColumnElem
     return filters
 
 
+def _samples(matching: list[Dish], count: int = 3) -> list[DishSample]:
+    """The best-rated matches, skipping repeats of the same dish name."""
+    chosen: dict[str, Dish] = {}
+    for dish in matching:
+        chosen.setdefault(dish.name.split(" (")[0], dish)
+    return [
+        DishSample(id=d.id, name=d.name, price=d.price, spice_level=d.spice_level)
+        for d in list(chosen.values())[:count]
+    ]
+
+
 def search_restaurants(db: Session, user: User, query: SearchQuery) -> RestaurantPage:
     location = resolve_location(db, user, query.city)
     if location is None:
@@ -98,22 +110,22 @@ def search_restaurants(db: Session, user: User, query: SearchQuery) -> Restauran
         if is_accepting_orders(r.is_open, r.opens_at, r.closes_at)
     ]
 
-    dishes: defaultdict[str, list[tuple[int, object]]] = defaultdict(list)
-    rows = db.execute(
-        select(Dish.restaurant_id, Dish.prep_minutes, Dish.price).where(
-            Dish.restaurant_id.in_([r.id for r in restaurants]), *_dish_filters(user, query)
-        )
+    dishes: defaultdict[str, list[Dish]] = defaultdict(list)
+    statement = (
+        select(Dish)
+        .where(Dish.restaurant_id.in_([r.id for r in restaurants]), *_dish_filters(user, query))
+        .order_by(Dish.rating.desc(), Dish.price, Dish.id)
     )
-    for restaurant_id, prep, price in rows:
-        dishes[restaurant_id].append((prep, price))
+    for dish in db.scalars(statement):
+        dishes[dish.restaurant_id].append(dish)
 
     results: list[RestaurantResult] = []
     for r in restaurants:
         travel = travel_minutes(distance_km(location.lat, location.lng, r.lat, r.lng))
         matching = [
-            (prep, price)
-            for prep, price in dishes[r.id]
-            if query.max_eta is None or prep + travel <= query.max_eta
+            d
+            for d in dishes[r.id]
+            if query.max_eta is None or d.prep_minutes + travel <= query.max_eta
         ]
         if not matching:
             continue
@@ -125,9 +137,10 @@ def search_restaurants(db: Session, user: User, query: SearchQuery) -> Restauran
                 cuisine=r.cuisine,
                 rating=r.rating,
                 price_band=r.price_band,
-                eta_minutes=min(prep for prep, _ in matching) + travel,
+                eta_minutes=min(d.prep_minutes for d in matching) + travel,
                 matching_dishes=len(matching),
-                cheapest_match=min(price for _, price in matching),
+                cheapest_match=min(d.price for d in matching),
+                dishes=_samples(matching),
             )
         )
     results.sort(key=lambda item: (-item.rating, item.eta_minutes, item.id))

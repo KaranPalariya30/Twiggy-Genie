@@ -59,6 +59,8 @@ async def chat(args: argparse.Namespace) -> None:
                     continue
                 for step in result.trace:
                     mark = "ok" if step.succeeded else "failed"
+                    if step.blocked:
+                        mark = "waiting for your reply"
                     print(f"  [tool] {step.name} {step.arguments} -> {mark}")
                 print(f"Genie: {result.reply}")
 

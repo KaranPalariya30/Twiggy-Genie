@@ -30,6 +30,13 @@ class MenuQuery(_DishFilters):
     limit: int = Field(default=15, ge=1, le=30)
 
 
+class DishSample(BaseModel):
+    id: str
+    name: str
+    price: Decimal
+    spice_level: int
+
+
 class RestaurantResult(BaseModel):
     id: str
     name: str
@@ -40,6 +47,7 @@ class RestaurantResult(BaseModel):
     eta_minutes: int
     matching_dishes: int
     cheapest_match: Decimal
+    dishes: list[DishSample]  # the best few matches, so no menu call is needed
 
 
 class RestaurantPage(BaseModel):

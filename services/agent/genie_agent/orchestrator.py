@@ -21,6 +21,7 @@ class ToolTrace:
     name: str
     arguments: dict[str, Any]
     succeeded: bool
+    blocked: bool = False  # stopped by our own policy, not an error
 
 
 @dataclass
@@ -116,6 +117,7 @@ class GenieAgent:
         name = call["function"]["name"]
         arguments: dict[str, Any] = {}
         succeeded = False
+        blocked = False
         try:
             arguments = json.loads(call["function"].get("arguments") or "{}")
             if not isinstance(arguments, dict):
@@ -127,9 +129,9 @@ class GenieAgent:
             if name not in names:
                 content = f"Unknown tool: {name}"
             elif refusal:
-                content = refusal
+                content, blocked = refusal, True
             else:
                 content, succeeded = await self._call(name, arguments)
         policy.record(name, succeeded)
-        outcome.trace.append(ToolTrace(name, arguments, succeeded))
+        outcome.trace.append(ToolTrace(name, arguments, succeeded, blocked))
         self.conversation.add({"role": "tool", "tool_call_id": call["id"], "content": content})

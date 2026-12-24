@@ -5,6 +5,13 @@ from typing import Literal
 from pydantic import BaseModel
 
 
+class DishSample(BaseModel):
+    id: str
+    name: str
+    price: str
+    spice_level: int
+
+
 class Restaurant(BaseModel):
     id: str
     name: str
@@ -15,6 +22,7 @@ class Restaurant(BaseModel):
     eta_minutes: int
     matching_dishes: int
     cheapest_match: str
+    dishes: list[DishSample]
 
 
 class RestaurantPage(BaseModel):

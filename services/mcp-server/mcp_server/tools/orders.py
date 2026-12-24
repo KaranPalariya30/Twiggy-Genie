@@ -15,8 +15,8 @@ ASK_IN_CHAT = (
     "is not approval."
 )
 ASK_BY_PROMPT = (
-    "Show the user this preview. When they want to order, call place_order: "
-    "they will be asked to approve it."
+    "Show the user this preview and ask them to confirm. Call place_order after they "
+    "reply; the client will also ask them to approve it."
 )
 
 

@@ -63,6 +63,7 @@ def test_search_hides_closed_and_unsafe_matches(
 
     assert [r["id"] for r in body["results"]] == ["T-open"]
     assert body["results"][0]["matching_dishes"] == 1
+    assert [d["id"] for d in body["results"][0]["dishes"]] == ["T-ok"]  # safe ones only
     assert body["results"][0]["eta_minutes"] == 10
 
 

@@ -79,7 +79,8 @@ def test_order_needs_a_new_user_message_after_preview() -> None:
     )
     agent = GenieAgent(llm, tools)
 
-    turn(agent, "order it")
+    first = turn(agent, "order it")
+    assert [step.blocked for step in first.trace] == [False, True]
     assert tools.called == ["preview_order"]
 
     turn(agent, "yes")
