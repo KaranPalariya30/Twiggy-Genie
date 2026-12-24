@@ -31,6 +31,18 @@ def preview(
         raise _http(error) from None
 
 
+@router.get("/confirmations/{confirmation_id}")
+def pending(
+    confirmation_id: uuid.UUID,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> PreviewResponse:
+    try:
+        return order_service.pending_confirmation(db, user, confirmation_id)
+    except order_service.OrderError as error:
+        raise _http(error) from None
+
+
 @router.post("", status_code=201, response_model=OrderResponse)
 def place(
     data: PlaceOrderRequest,

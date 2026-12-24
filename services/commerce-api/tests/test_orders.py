@@ -147,3 +147,14 @@ def test_order_keeps_its_price_and_is_private(client: TestClient, db: Session) -
     url = f"/api/orders/{order_id}"
     assert client.get(url, headers=owner).json()["items"][0]["unit_price"] == "250.00"
     assert client.get(url, headers=stranger).status_code == 404
+
+
+def test_pending_confirmation_can_be_read_without_using_it(client: TestClient) -> None:
+    owner, stranger = new_user(client), new_user(client)
+    ticket = preview_with(client, owner)["confirmation_id"]
+    url = f"/api/orders/confirmations/{ticket}"
+
+    assert client.get(url, headers=owner).json()["cart"]["total"] == "250.00"
+    assert code(client.get(url, headers=stranger)) == "confirmation_invalid"
+    assert place(client, owner, ticket).status_code == 201
+    assert code(client.get(url, headers=owner)) == "confirmation_used"

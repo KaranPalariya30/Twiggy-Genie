@@ -86,6 +86,34 @@ def preview_order(db: Session, user: User) -> PreviewResponse:
     )
 
 
+def pending_confirmation(db: Session, user: User, confirmation_id: uuid.UUID) -> PreviewResponse:
+    """Show what a confirmation would order, without using it up."""
+    confirmation = db.get(OrderConfirmation, confirmation_id)
+    _raise_if_unusable(confirmation, user)
+    cart, delivery_to = _orderable_cart(db, user)
+    if (
+        cart.version != confirmation.cart_version
+        or _fingerprint(cart, delivery_to) != confirmation.fingerprint
+    ):
+        raise OrderError(409, "cart_changed", "The cart changed. Preview again")
+    return PreviewResponse(
+        confirmation_id=confirmation.id,
+        expires_at=confirmation.expires_at,
+        delivery_to=delivery_to,
+        cart=cart,
+        extra_confirmation_required=cart.needs_extra_confirmation and confirmation.step < 2,
+    )
+
+
+def _raise_if_unusable(confirmation: OrderConfirmation | None, user: User) -> None:
+    if confirmation is None or confirmation.user_id != user.id:
+        raise OrderError(404, "confirmation_invalid", "Unknown confirmation ID")
+    if confirmation.consumed_at is not None:
+        raise OrderError(409, "confirmation_used", "This confirmation was already used")
+    if confirmation.expires_at <= datetime.now(UTC):
+        raise OrderError(410, "confirmation_expired", "Confirmation expired. Preview again")
+
+
 def _consume(db: Session, user: User, confirmation_id: uuid.UUID) -> OrderConfirmation:
     """Mark as used in one statement, so two requests can never both succeed."""
     now = datetime.now(UTC)
@@ -103,12 +131,8 @@ def _consume(db: Session, user: User, confirmation_id: uuid.UUID) -> OrderConfir
     if consumed:
         return consumed
 
-    found = db.get(OrderConfirmation, confirmation_id)
-    if found is None or found.user_id != user.id:
-        raise OrderError(404, "confirmation_invalid", "Unknown confirmation ID")
-    if found.consumed_at is not None:
-        raise OrderError(409, "confirmation_used", "This confirmation was already used")
-    raise OrderError(410, "confirmation_expired", "Confirmation expired. Preview again")
+    _raise_if_unusable(db.get(OrderConfirmation, confirmation_id), user)
+    raise OrderError(409, "confirmation_used", "This confirmation was already used")
 
 
 def place_order(db: Session, user: User, confirmation_id: uuid.UUID) -> Order:
