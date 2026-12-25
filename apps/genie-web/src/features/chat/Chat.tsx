@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { chat, decide, type AgentEvent } from "../../lib/api";
+import { chat, decide, type AgentEvent, type Cart } from "../../lib/api";
+import CartSummary from "../cart/CartSummary";
+import SidePanel from "../orders/SidePanel";
 
 type Item =
+  | { type: "preview"; cart: Cart; to: string }
   | { type: "user" | "genie" | "error"; text: string }
   | { type: "tool"; name: string; status: "running" | "done" | "failed" | "waiting" };
 
@@ -14,7 +17,7 @@ const STATUS = { running: "…", done: "done", failed: "failed", waiting: "waiti
 
 /** Shows **bold** from the model; everything else stays plain text (never HTML). */
 function Text({ value }: { value: string }) {
-  return <>{value.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
+  return <>{value.replace(/^\* /gm, "- ").replace(/(?<!\*)\*(?!\*)/g, "").split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</>;
 }
 
 export default function Chat({ token, onLogout }: { token: string; onLogout: () => void }) {
@@ -22,6 +25,7 @@ export default function Chat({ token, onLogout }: { token: string; onLogout: () 
   const [approval, setApproval] = useState<{ approval_id: string; message: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [input, setInput] = useState("");
+  const [version, setVersion] = useState(0);
   const end = useRef<HTMLDivElement>(null);
     useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
@@ -32,12 +36,14 @@ export default function Chat({ token, onLogout }: { token: string; onLogout: () 
   function onEvent({ kind, data }: AgentEvent) {
     if (kind === "tool_start") add({ type: "tool", name: data.name, status: "running" });
     if (kind === "tool_end") {
+      setVersion((v) => v + 1); // refresh the cart and order panel
       const status = data.blocked ? "waiting" : data.ok ? "done" : "failed";
       setItems((list) => {
         const at = list.map((i) => i.type === "tool" && i.name === data.name && i.status === "running").lastIndexOf(true);
         const item: Item = { type: "tool", name: data.name, status };
         return at < 0 ? [...list, item] : list.map((old, i) => (i === at ? item : old));
       });
+      if (data.name === "preview_order" && data.ok) add({ type: "preview", cart: data.result.cart, to: data.result.delivery_to });
     }
     if (kind === "approval_required") setApproval(data);
     if (kind === "reply") add({ type: "genie", text: data.text });
@@ -73,7 +79,8 @@ export default function Chat({ token, onLogout }: { token: string; onLogout: () 
   }
 
   return (
-    <main className="mx-auto flex h-dvh max-w-2xl flex-col px-4">
+    <div className="mx-auto flex h-dvh max-w-5xl flex-col gap-4 px-4 md:flex-row">
+    <main className="flex min-h-0 flex-1 flex-col">
       <header className="flex items-center justify-between py-3">
         <h1 className="text-2xl font-black text-leaf">Twiggy Genie</h1>
         <button className="underline" onClick={onLogout}>Log out</button>
@@ -81,7 +88,12 @@ export default function Chat({ token, onLogout }: { token: string; onLogout: () 
       <div className="flex-1 space-y-3 overflow-y-auto pb-4" aria-live="polite">
         {!items.length && <p>Try “Find spicy vegetarian food under ₹300 in 30 minutes”.</p>}
         {items.map((item, i) =>
-          item.type === "tool" ? (
+          item.type === "preview" ? (
+            <section key={i} aria-label="Order preview" className="rounded-lg border-2 border-leaf bg-white p-3">
+              <CartSummary cart={item.cart} />
+              <p>Deliver to {item.to}, about {item.cart.eta_minutes} minutes</p>
+            </section>
+          ) : item.type === "tool" ? (
             <p key={i} className="text-sm text-leaf">{TOOLS[item.name] ?? item.name} ({STATUS[item.status]})</p>
           ) : (
             <p key={i} className={`w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2 ${
@@ -107,5 +119,7 @@ export default function Chat({ token, onLogout }: { token: string; onLogout: () 
         <button className="btn" disabled={busy}>{busy ? "Working" : "Send"}</button>
       </form>
     </main>
+    <div className="flex max-h-[35dvh] md:max-h-none"><SidePanel token={token} version={version} /></div>
+    </div>
   );
 }

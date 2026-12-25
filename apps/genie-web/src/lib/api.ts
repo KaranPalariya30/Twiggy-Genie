@@ -43,3 +43,25 @@ export async function chat(token: string, message: string, onEvent: (e: AgentEve
 export async function decide(token: string, approvalId: string, approve: boolean) {
   await send(`${AGENT}/api/approvals/${approvalId}`, { approve }, token);
 }
+
+/** Cart and order calls go straight to the Commerce API, which checks everything again. */
+export async function commerce<T>(token: string, path: string, method = "GET", body?: unknown): Promise<T> {
+  const response = await fetch(`${API}/api${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail = data?.detail;
+    throw new Error(detail?.message ?? (typeof detail === "string" ? detail : "The request failed."));
+  }
+  return data;
+}
+
+export type Cart = {
+  restaurant_name: string | null;
+  items: { item_id: string; dish_id: string; name: string; quantity: number; line_total: string }[];
+  subtotal: string; delivery_fee: string; total: string; eta_minutes: number | null;
+  problems: string[]; budget: string | null; over_budget: boolean;
+};
