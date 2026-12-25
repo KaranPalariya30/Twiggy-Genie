@@ -5,13 +5,11 @@ import asyncio
 from typing import Any
 
 import httpx
-import httpx2
-from mcp import Client
-from mcp.client.streamable_http import streamable_http_client
 from mcp_types import ElicitResult
 
 from genie_agent.config import Settings, get_settings
 from genie_agent.llm import LLMError, OpenAICompatibleLLM
+from genie_agent.mcp_session import connect
 from genie_agent.orchestrator import GenieAgent
 
 
@@ -37,32 +35,29 @@ async def chat(args: argparse.Namespace) -> None:
     llm = OpenAICompatibleLLM(
         settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model
     )
-    headers = {"Authorization": f"Bearer {test_token(settings, args)}"}
-    timeout = httpx2.Timeout(15, read=300)  # a person may take a while to approve
-    async with httpx2.AsyncClient(headers=headers, timeout=timeout) as http:
-        transport = streamable_http_client(settings.mcp_url, http_client=http)
-        async with Client(transport, elicitation_callback=ask_human) as tools:
-            agent = GenieAgent(llm, tools)
-            allergies = ", ".join(args.allergens) or "none"
-            print(f"Genie is ready ({args.diet}, allergies: {allergies}, {args.city}).")
-            print("Type exit to quit.")
-            while True:
-                text = (await asyncio.to_thread(input, "\nYou: ")).strip()
-                if text.lower() in {"exit", "quit"}:
-                    return
-                if not text:
-                    continue
-                try:
-                    result = await agent.run_turn(text)
-                except LLMError as error:
-                    print(f"Genie: {error}")
-                    continue
-                for step in result.trace:
-                    mark = "ok" if step.succeeded else "failed"
-                    if step.blocked:
-                        mark = "waiting for your reply"
-                    print(f"  [tool] {step.name} {step.arguments} -> {mark}")
-                print(f"Genie: {result.reply}")
+    token = test_token(settings, args)
+    async with connect(settings.mcp_url, token, ask_human) as tools:
+        agent = GenieAgent(llm, tools)
+        allergies = ", ".join(args.allergens) or "none"
+        print(f"Genie is ready ({args.diet}, allergies: {allergies}, {args.city}).")
+        print("Type exit to quit.")
+        while True:
+            text = (await asyncio.to_thread(input, "\nYou: ")).strip()
+            if text.lower() in {"exit", "quit"}:
+                return
+            if not text:
+                continue
+            try:
+                result = await agent.run_turn(text)
+            except LLMError as error:
+                print(f"Genie: {error}")
+                continue
+            for step in result.trace:
+                mark = "ok" if step.succeeded else "failed"
+                if step.blocked:
+                    mark = "waiting for your reply"
+                print(f"  [tool] {step.name} {step.arguments} -> {mark}")
+            print(f"Genie: {result.reply}")
 
 
 def main() -> None:

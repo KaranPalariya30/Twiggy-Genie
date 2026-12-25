@@ -47,3 +47,13 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings(_env_file=_find_env_file())
+
+def cors_origins() -> list[str]:
+    """Browser origins allowed to call the API (CORS_ORIGINS, comma separated)."""
+
+    class _Cors(BaseSettings):
+        model_config = SettingsConfigDict(env_file_encoding="utf-8-sig", extra="ignore")
+        cors_origins: str = "http://localhost:5173"
+
+    value = _Cors(_env_file=_find_env_file()).cors_origins
+    return [origin.strip() for origin in value.split(",") if origin.strip()]

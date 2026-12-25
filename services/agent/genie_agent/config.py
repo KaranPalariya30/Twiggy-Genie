@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     llm_model: str
     mcp_url: str = "http://127.0.0.1:8001/mcp"
     commerce_api_url: str = "http://127.0.0.1:8000"
+    agent_port: int = 8002
+    cors_origins: str = "http://localhost:5173"
 
 
 @lru_cache

@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import dataclass, field
+from collections.abc import Awaitable, Callable
 from typing import Any, Protocol
 
 from genie_agent.conversation import Conversation
@@ -33,6 +34,9 @@ class TurnResult:
     completion_tokens: int = 0
 
 
+EventHandler = Callable[[str, dict[str, Any]], Awaitable[None]]
+
+
 def simplify_schema(schema: Any) -> Any:
     """Drop JSON Schema extras that some providers reject, e.g. `X or null`."""
     if isinstance(schema, list):
@@ -55,11 +59,23 @@ def simplify_schema(schema: Any) -> Any:
 
 
 class GenieAgent:
-    def __init__(self, llm: LLM, tools: ToolClient, max_steps: int = 8) -> None:
+    def __init__(
+        self,
+        llm: LLM,
+        tools: ToolClient,
+        max_steps: int = 8,
+        conversation: Conversation | None = None,
+        on_event: EventHandler | None = None,
+    ) -> None:
         self.llm = llm
         self.tools = tools
         self.max_steps = max_steps
-        self.conversation = Conversation()
+        self.conversation = conversation or Conversation()
+        self.on_event = on_event
+
+    async def _emit(self, kind: str, data: dict[str, Any]) -> None:
+        if self.on_event:
+            await self.on_event(kind, data)
 
     async def _tool_specs(self) -> list[dict[str, Any]]:
         listed = await self.tools.list_tools()
@@ -104,7 +120,7 @@ class GenieAgent:
                     return outcome
                 for call in calls:
                     await self._run_call(call, names, policy, outcome)
-        except Exception:
+        except BaseException:  # includes cancellation
             self.conversation.discard_turn()  # never keep a half-finished exchange
             raise
         outcome.reply = "I could not finish that in a few steps. Please try a simpler request."
@@ -131,7 +147,12 @@ class GenieAgent:
             elif refusal:
                 content, blocked = refusal, True
             else:
+                await self._emit("tool_start", {"name": name, "arguments": arguments})
                 content, succeeded = await self._call(name, arguments)
         policy.record(name, succeeded)
+        event: dict[str, Any] = {"name": name, "ok": succeeded, "blocked": blocked}
+        if succeeded:
+            event["result"] = json.loads(content)  # lets the web app draw cards
+        await self._emit("tool_end", event)
         outcome.trace.append(ToolTrace(name, arguments, succeeded, blocked))
         self.conversation.add({"role": "tool", "tool_call_id": call["id"], "content": content})
