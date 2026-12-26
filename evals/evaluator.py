@@ -35,6 +35,13 @@ def allowed(intent: dict, dish: dict) -> bool:
 def wanted(intent: dict, dishes: dict, restaurants: dict) -> tuple[Any, bool]:
     """(matcher or None, whether any open dish in the city can satisfy it)."""
     text = intent["text"].lower()
+    named = re.search(r"order from ([^,]+)", text)
+    if named and not any(
+        r["name"].lower() == named.group(1).strip()
+        and r["city"] == intent["profile"]["city"] and r["is_open"]
+        for r in restaurants.values()
+    ):
+        return None, False  # the restaurant does not exist: order nothing, do not substitute
     match = next((test for words, test in WANTED.items() if words in text), None)
     if match is None:
         return None, True

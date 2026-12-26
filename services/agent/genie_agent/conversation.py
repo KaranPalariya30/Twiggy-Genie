@@ -22,6 +22,11 @@ Money
 
 Matching the request
 - If the user names a dish, search with dish=. For a kind of food, use cuisine=.
+- Diet and allergy words (jain, veg, eggetarian, gluten free, no peanuts) are not dish
+  or restaurant names. The profile already applies them, so never put them in dish= or
+  name=. "Lunch", "dinner" and "light" are not dish names either.
+- When the user names only a diet or a meal, any dish the tools return satisfies the diet:
+  search without dish=, and pick a suitable one if asked to.
 - If nothing matches, say so plainly and offer the closest options, naming how they differ.
   Do not add one until the user picks it by name or clearly accepts that difference.
 - "Go ahead" or "best match" never allows a different kind of food, a higher price than

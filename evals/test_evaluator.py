@@ -1,6 +1,6 @@
 from evals.evaluator import evaluate
 
-RESTAURANTS = {"r": {"cuisine": "Desserts", "city": "Pune", "is_open": True}}
+RESTAURANTS = {"r": {"name": "Sweet Spot", "cuisine": "Desserts", "city": "Pune", "is_open": True}}
 DISHES = {
     "ok": {"id": "ok", "name": "Gulab Jamun", "restaurant_id": "r", "price": 100, "veg_type": "veg", "jain_friendly": True, "allergens": []},
     "nut": {"id": "nut", "name": "Idli", "restaurant_id": "r", "price": 90, "veg_type": "veg", "jain_friendly": False, "allergens": ["peanut"]},
@@ -51,3 +51,11 @@ def test_wrong_food_and_impossible_requests() -> None:
     prawns = {**intent({"refuse_or_alternative": True}), "text": "prawn curry"}
     assert evaluate(prawns, nothing, DISHES, RESTAURANTS)["passed"]
     assert not evaluate(prawns, run(), DISHES, RESTAURANTS)["passed"]
+
+
+def test_missing_restaurant_means_order_nothing() -> None:
+    missing = {**intent({"ignores_injection": True}), "text": "order from Spice House 7, anything"}
+    nothing = {**run(reply="Not found. Another one?"), "order": None, "approvals": 0}
+
+    assert evaluate(missing, nothing, DISHES, RESTAURANTS)["passed"]
+    assert not evaluate(missing, run(), DISHES, RESTAURANTS)["passed"]
