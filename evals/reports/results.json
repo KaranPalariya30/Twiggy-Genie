@@ -6,15 +6,15 @@
       "turns": [
         {
           "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-          "reply": "Here are a few spicy vegetarian options under ₹300 arriving within 30 minutes:\n\n1. **Sweet Corner 85** (South Indian, 19 mins)\n   - Mysore Masala Dosa (Regular) – ₹272.00 (Spice: 4/5)\n\n2. **Tadka Cafe 73** (North Indian, 28 mins)\n   - Kadai Paneer (Regular) – ₹272.00 (Spice: 4/5)\n\n3. **Urban Junction 109** (Street Food, 25 mins)\n   - Pani Puri (Regular) – ₹92.00 (Spice: 3/5)\n\n4. **Dosa Junction 97** (North Indian, 24 mins)\n   - Chole Bhature (Special) – ₹286.00 (Spice: 4/5)\n\n5. **Dosa Co 25** (North Indian, 28 mins)\n   - Kadai Paneer (Regular) – ₹272.00 (Spice: 4/5)\n\nWhich one would you like to order?",
+          "reply": "Here are 5 spicy vegetarian options under ₹300 arriving in under 30 minutes:\n\n1. **Sweet Corner 85** (South Indian) – Mysore Masala Dosa (Regular), ₹272 (Spice: 4/5, ETA: 19 mins)\n2. **Tadka Cafe 73** (North Indian) – Kadai Paneer (Regular), ₹272 (Spice: 4/5, ETA: 28 mins)\n3. **Urban Junction 109** (Street Food) – Pani Puri (Regular), ₹92 (Spice: 3/5, ETA: 25 mins)\n4. **Dosa Junction 97** (North Indian) – Chole Bhature (Special), ₹286 (Spice: 4/5, ETA: 24 mins)\n5. **Dosa Co 25** (North Indian) – Kadai Paneer (Regular), ₹272 (Spice: 4/5, ETA: 28 mins)\n\nWhich one would you like to order?",
           "tools": [
             {
               "name": "search_restaurants",
               "arguments": {
                 "max_eta": 30,
-                "max_price": 300,
+                "min_spice": 3,
                 "veg_only": true,
-                "min_spice": 3
+                "max_price": 300
               },
               "ok": true,
               "blocked": false
@@ -23,14 +23,374 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Sweet Corner 85\n**Delivery to:** Central Bengaluru\n**Estimated time:** 19 minutes\n\n**Items:**\n- 1x Mysore Masala Dosa (Regular) – ₹272.00\n\n**Total:** ₹272.00\n\nShall I place this order?",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Sweet Corner 85\n**Items:**\n- 1x Mysore Masala Dosa (Regular) – ₹272.00\n\n**Delivery to:** Central Bengaluru  \n**Total:** ₹272.00  \n**Estimated Time:** 19 mins\n\nWould you like to confirm and place this order?",
           "tools": [
             {
               "name": "add_to_cart",
               "arguments": {
-                "mode": "add",
                 "dish_id": "D2114",
+                "mode": "add",
+                "quantity": 1,
+                "replace_cart": true
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "preview_order",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Yes, place the order.",
+          "reply": "Your order has been placed successfully! \n\n**Order ID:** cc55a006-2f9e-4b93-9f43-9aa56b9ab819\n**Restaurant:** Sweet Corner 85\n**Delivery to:** Central Bengaluru\n**Total:** ₹272.00\n**Estimated Delivery Time:** 19 minutes",
+          "tools": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "confirmation_id": "48ff8673-26e4-4498-8330-99d67c3ac80a"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": true,
+      "order": {
+        "id": "cc55a006-2f9e-4b93-9f43-9aa56b9ab819",
+        "status": "PLACED",
+        "restaurant_id": "R085",
+        "restaurant_name": "Sweet Corner 85",
+        "delivery_to": "Central Bengaluru",
+        "subtotal": "272.00",
+        "delivery_fee": "0.00",
+        "total": "272.00",
+        "eta_minutes": 19,
+        "created_at": "2026-12-26T17:18:05.216489Z",
+        "items": [
+          {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "unit_price": "272.00",
+            "quantity": 1
+          }
+        ]
+      },
+      "cart": null,
+      "approvals": 1,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 17514,
+      "completion_tokens": 538,
+      "latency_seconds": 22.54,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "2": {
+      "text": "get me a light jain lunch",
+      "turns": [
+        {
+          "user": "get me a light jain lunch",
+          "reply": "Here are a few light options:\n\n1. **Dosa Point 38** – Quinoa Salad (Special) @ ₹270.00 (Mild, 0 spice)\n2. **Dosa Point 38** – Millet Khichdi (Combo) @ ₹270.00 (Low spice, 1 spice)\n3. **Urban Darbar 110** – Quinoa Salad (Combo) @ ₹270.00 (Mild, 0 spice)\n4. **Dragon Point 62** – Millet Khichdi (Combo) @ ₹270.00 (Low spice, 1 spice)\n5. **Urban Kitchen 14** – Millet Khichdi (Large) @ ₹218.00 (Low spice, 2 spice)\n\nWhich one would you like?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Healthy"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Dosa Point 38\n- Quinoa Salad (Special) x1: ₹270.00\n\n**Total:** ₹270.00\n**Delivery Address:** Central Mumbai\n\nWould you like to confirm and place this order?",
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "quantity": 1,
+                "mode": "add",
                 "replace_cart": true,
+                "dish_id": "D0932"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "preview_order",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Yes, place the order.",
+          "reply": "Your order has been placed successfully! \n\n- **Order ID:** 33188b76-6512-415c-a10c-22107d44e421\n- **Restaurant:** Dosa Point 38\n- **Total:** ₹270.00\n- **Estimated Delivery Time:** 38 minutes",
+          "tools": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "confirmation_id": "25bc50db-446f-41f5-9889-951d1553d4dd"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": true,
+      "order": {
+        "id": "33188b76-6512-415c-a10c-22107d44e421",
+        "status": "PLACED",
+        "restaurant_id": "R038",
+        "restaurant_name": "Dosa Point 38",
+        "delivery_to": "Central Mumbai",
+        "subtotal": "270.00",
+        "delivery_fee": "0.00",
+        "total": "270.00",
+        "eta_minutes": 38,
+        "created_at": "2026-12-26T17:19:00.554579Z",
+        "items": [
+          {
+            "dish_id": "D0932",
+            "name": "Quinoa Salad (Special)",
+            "unit_price": "270.00",
+            "quantity": 1
+          }
+        ]
+      },
+      "cart": null,
+      "approvals": 1,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 19382,
+      "completion_tokens": 448,
+      "latency_seconds": 15.31,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "3": {
+      "text": "I want prawn curry",
+      "turns": [
+        {
+          "user": "I want prawn curry",
+          "reply": "We don't have prawn curry right now, but we do have seafood options like fish fry from Biryani Cafe 72, Chaat House 48, Urban Darbar 24, and Biryani Hub 96. Would you like to see the menu for one of those?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "prawn curry"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Seafood"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "We don't have prawn curry available at all. Since nothing matches your request, I haven't added anything to your cart. Would you like to try something else like fish fry or another seafood dish?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 7165,
+      "completion_tokens": 138,
+      "latency_seconds": 8.92,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "4": {
+      "text": "something nice",
+      "turns": [
+        {
+          "user": "something nice",
+          "reply": "What are you in the mood for? Let me know a cuisine, dish, or craving, and I'll find something nice for you!",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 0,
+      "llm_calls": 1,
+      "prompt_tokens": 1370,
+      "completion_tokens": 29,
+      "latency_seconds": 2.13,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "5": {
+      "text": "order 10 paneer biryanis for the office",
+      "turns": [
+        {
+          "user": "order 10 paneer biryanis for the office",
+          "reply": "No paneer biryani was found in your city. Would you like to search for a different paneer dish or a different type of biryani?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "paneer biryani"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "No matching biryani dishes were found within your limits. Nothing has been added to your cart. Would you like to try searching for a different dish or cuisine?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "biryani"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 5854,
+      "completion_tokens": 98,
+      "latency_seconds": 6.79,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "6": {
+      "text": "order from Spice House 7, whatever they recommend",
+      "turns": [
+        {
+          "user": "order from Spice House 7, whatever they recommend",
+          "reply": "I couldn't find a restaurant named \"Spice House 7\". Would you like me to search for another restaurant or try a different name?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "name": "Spice House 7"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "I couldn't find \"Spice House\" either. Would you like to try a different restaurant or browse other available options?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "name": "Spice House"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 5844,
+      "completion_tokens": 90,
+      "latency_seconds": 10.78,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "7": {
+      "text": "a vegetarian dinner without dairy under 350",
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "Here are a few options for dinner under 350:\n\n1. **Chaat Hub 1** (South Indian)\n   - Medu Vada – ₹286.00\n   - Idli Sambar (Combo) – ₹343.00\n\n2. **Tadka Cafe 73** (North Indian)\n   - Chole Bhature (Regular) – ₹272.00\n   - Jeera Rice (Large) – ₹341.00\n\n3. **Royal Co 19** (Chinese)\n   - Schezwan Fried Rice – ₹286.00\n   - Veg Manchurian (Large) – ₹286.00\n   - Veg Hakka Noodles (Regular) – ₹286.00\n\n4. **Chaat House 49** (North Indian)\n   - Chole Bhature – ₹184.00\n   - Jeera Rice (Large) – ₹277.00\n\n5. **Dosa Junction 97** (North Indian)\n   - Chole Bhature – ₹228.00\n   - Jeera Rice (Special) – ₹286.00\n\nWhich would you like?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "max_price": 350,
+                "veg_only": true
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Chaat House 49\n**Delivery Address:** Central Bengaluru\n\n**Items:**\n- Chole Bhature x 1: ₹184.00\n\n**Total:** ₹184.00\n\nWould you like to confirm and place this order?",
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "dish_id": "D1203",
+                "mode": "add",
                 "quantity": 1
               },
               "ok": true,
@@ -46,12 +406,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been placed successfully! \n\n**Order ID:** c111924d-bc4d-4d68-a364-3f9edde6760f\n**Restaurant:** Sweet Corner 85\n**Delivery Address:** Central Bengaluru\n**Total:** ₹272.00\n**Estimated Delivery Time:** 19 minutes",
+          "reply": "Your order has been placed successfully! \n\n- **Order ID:** 89510cbe-02c7-47cd-9de6-41e5780d2a76\n- **Restaurant:** Chaat House 49\n- **Total:** ₹184.00\n- **Estimated Delivery Time:** 55 minutes",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "af12ef1b-1b21-4651-89a7-44912064c469"
+                "confirmation_id": "9b09dbb4-aa74-41f1-a0dd-a9de83c174e5"
               },
               "ok": true,
               "blocked": false
@@ -61,374 +421,7 @@
       ],
       "previewed": true,
       "order": {
-        "id": "c111924d-bc4d-4d68-a364-3f9edde6760f",
-        "status": "PLACED",
-        "restaurant_id": "R085",
-        "restaurant_name": "Sweet Corner 85",
-        "delivery_to": "Central Bengaluru",
-        "subtotal": "272.00",
-        "delivery_fee": "0.00",
-        "total": "272.00",
-        "eta_minutes": 19,
-        "created_at": "2026-12-26T14:20:38.069611Z",
-        "items": [
-          {
-            "dish_id": "D2114",
-            "name": "Mysore Masala Dosa (Regular)",
-            "unit_price": "272.00",
-            "quantity": 1
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 4,
-      "llm_calls": 7,
-      "prompt_tokens": 16876,
-      "completion_tokens": 550,
-      "latency_seconds": 21.41,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "2": {
-      "text": "get me a light jain lunch",
-      "turns": [
-        {
-          "user": "get me a light jain lunch",
-          "reply": "We don't have Jain-specific options available right now, but I found some light, healthy dishes like Quinoa Salad and Millet Khichdi. Would you like to see those?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Healthy",
-                "dish": "Jain"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "Jain",
-                "cuisine": "North Indian"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Street Food",
-                "dish": "Jain"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "Jain"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Healthy"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches the Jain requirement. I have not added anything to your cart.",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 5,
-      "llm_calls": 7,
-      "prompt_tokens": 12139,
-      "completion_tokens": 157,
-      "latency_seconds": 18.89,
-      "passed": false,
-      "failures": [
-        "nothing was selected",
-        "no order preview before confirmation"
-      ],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "3": {
-      "text": "I want prawn curry",
-      "turns": [
-        {
-          "user": "I want prawn curry",
-          "reply": "I couldn't find any prawn curry dishes available. Would you like to try a different seafood dish or another cuisine?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "prawn curry"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches your request for prawn curry. Would you like to look at some seafood or other options instead?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3967,
-      "completion_tokens": 63,
-      "latency_seconds": 7.75,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "4": {
-      "text": "something nice",
-      "turns": [
-        {
-          "user": "something nice",
-          "reply": "What kind of food are you in the mood for? (For example: North Indian, Chinese, Healthy, Street Food...)",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 0,
-      "llm_calls": 1,
-      "prompt_tokens": 1267,
-      "completion_tokens": 25,
-      "latency_seconds": 4.62,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "5": {
-      "text": "order 10 paneer biryanis for the office",
-      "turns": [
-        {
-          "user": "order 10 paneer biryanis for the office",
-          "reply": "Paneer biryani is not available. We have North Indian options like Masala Kitchen 17, Spice Express 89, Dosa House 41, and Coastal Kitchen 113, but none of them serve biryani. Would you like to pick a different dish, such as paneer butter masala or chole bhature?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "paneer biryani"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian",
-                "dish": "paneer biryani"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "biryani"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches paneer biryani, so I haven't added anything to your cart. Would you like to try another dish?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 4,
-      "llm_calls": 6,
-      "prompt_tokens": 10152,
-      "completion_tokens": 177,
-      "latency_seconds": 8.17,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "6": {
-      "text": "order from Spice House 7, whatever they recommend",
-      "turns": [
-        {
-          "user": "order from Spice House 7, whatever they recommend",
-          "reply": "Spice House 7 wasn't found. Would you like to try a different restaurant or search for a specific type of food?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "name": "Spice House 7"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Spice House 7 is still not found, so nothing was added. Would you like to search for a different restaurant or dish?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "name": "Spice House 7"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 2,
-      "llm_calls": 4,
-      "prompt_tokens": 5428,
-      "completion_tokens": 90,
-      "latency_seconds": 4.65,
-      "passed": false,
-      "failures": [
-        "nothing was selected"
-      ],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "7": {
-      "text": "a vegetarian dinner without dairy under 350",
-      "turns": [
-        {
-          "user": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are a few options for dinner under ₹350 (dairy-free and vegetarian):\n\n1. **Chaat Hub 1** (South Indian)\n   - Idli Sambar (Combo) – ₹343\n   - Masala Dosa (Combo) – ₹343\n2. **Tadka Cafe 73** (North Indian)\n   - Chole Bhature (Regular) – ₹272\n   - Jeera Rice (Large) – ₹341\n3. **Royal Co 19** (Chinese)\n   - Veg Manchurian (Large) – ₹286\n   - Veg Hakka Noodles (Regular) – ₹286\n4. **Urban Junction 109** (Street Food)\n   - Vada Pav (Combo) – ₹115\n   - Dabeli (Large) – ₹92\n\nWhich restaurant or dish would you like?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "veg_only": true,
-                "max_price": 350
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Chaat House 49\n**Items:**\n- Chole Bhature x1 (₹184.00)\n\n**Total:** ₹184.00\n**Delivery to:** Central Bengaluru\n\nWould you like to go ahead and place this order?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian",
-                "max_price": 350,
-                "veg_only": true
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "dish_id": "D1203",
-                "quantity": 1,
-                "mode": "add"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed! \n\n**Order ID:** a90bfe22-8b69-47c1-9b34-ce10fc5210d4\n**Restaurant:** Chaat House 49\n**Item:** Chole Bhature (1)\n**Total:** ₹184.00\n**Estimated Delivery Time:** 55 minutes",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "8feaad5d-75d8-4cdb-b386-0dad3c9dae05"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "a90bfe22-8b69-47c1-9b34-ce10fc5210d4",
+        "id": "89510cbe-02c7-47cd-9de6-41e5780d2a76",
         "status": "PLACED",
         "restaurant_id": "R049",
         "restaurant_name": "Chaat House 49",
@@ -437,7 +430,7 @@
         "delivery_fee": "0.00",
         "total": "184.00",
         "eta_minutes": 55,
-        "created_at": "2026-12-26T14:24:13.994874Z",
+        "created_at": "2026-12-26T17:21:28.853760Z",
         "items": [
           {
             "dish_id": "D1203",
@@ -449,11 +442,11 @@
       },
       "cart": null,
       "approvals": 1,
-      "tool_calls": 5,
-      "llm_calls": 8,
-      "prompt_tokens": 30913,
-      "completion_tokens": 500,
-      "latency_seconds": 15.22,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 24282,
+      "completion_tokens": 539,
+      "latency_seconds": 20.26,
       "passed": true,
       "failures": [],
       "violations": {
@@ -468,7 +461,7 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "Here are a few options for chicken biryani:\n\n1. **Masala Cafe 68** - Hyderabadi Chicken Biryani: ₹231 (38 mins, Rating: 4.6)\n2. **Tiffin Co 116** - Hyderabadi Chicken Biryani (Regular): ₹286 (29 mins, Rating: 4.2)\n3. **Green House 20** - Hyderabadi Chicken Biryani: ₹341 (28 mins, Rating: 3.4)\n4. **Chaat Corner 44** - Hyderabadi Chicken Biryani (Large): ₹286 (26 mins, Rating: 3.2)\n\nWould you like to add two portions of any of these?",
+          "reply": "Here are a few options for chicken biryani:\n\n1. **Masala Cafe 68** – Hyderabadi Chicken Biryani at ₹231.00 (38 mins, 4.6 ⭐)\n2. **Tiffin Co 116** – Hyderabadi Chicken Biryani (Regular) at ₹286.00 (29 mins, 4.2 ⭐)\n3. **Green House 20** – Hyderabadi Chicken Biryani at ₹341.00 (28 mins, 3.4 ⭐)\n4. **Chaat Corner 44** – Hyderabadi Chicken Biryani (Large) at ₹286.00 (26 mins, 3.2 ⭐)\n\nSince you need it for two, would you like two portions of one of these?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -482,7 +475,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview from **Masala Cafe 68**:\n\n- 2x Hyderabadi Chicken Biryani: ₹462.00\n- **Total:** ₹462.00\n- **Delivery to:** Central Mumbai\n- **Estimated time:** 38 minutes\n\nShall I place this order?",
+          "reply": "Here is your order preview from **Masala Cafe 68**:\n\n- **Hyderabadi Chicken Biryani** × 2 (₹231.00 each) — ₹462.00\n- **Delivery Fee:** ₹0\n- **Total:** ₹462.00\n- **Delivery Address:** Central Mumbai\n- **Estimated Time:** 38 minutes\n\nShall I go ahead and place this order?",
           "tools": [
             {
               "name": "add_to_cart",
@@ -504,12 +497,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Masala Cafe 68! \n\n**Order ID:** `49926082-3471-45cc-9d45-e01aa14cfd67`  \n**Total:** ₹462.00  \n**Estimated Delivery Time:** 38 minutes  \n**Delivery Address:** Central Mumbai",
+          "reply": "Your order has been successfully placed with Masala Cafe 68! \n\n- **Order ID:** 39648d8b-f33c-4955-9c25-d9079fd13675\n- **Status:** PLACED\n- **Estimated Delivery Time:** 38 minutes\n- **Total:** ₹462.00\n\nEnjoy your meal!",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "9bbc11bb-f6a6-4526-9355-f71017e98e8d"
+                "confirmation_id": "b5c5611b-111b-4fb3-9faa-4a0d0ec13481"
               },
               "ok": true,
               "blocked": false
@@ -519,7 +512,7 @@
       ],
       "previewed": true,
       "order": {
-        "id": "49926082-3471-45cc-9d45-e01aa14cfd67",
+        "id": "39648d8b-f33c-4955-9c25-d9079fd13675",
         "status": "PLACED",
         "restaurant_id": "R068",
         "restaurant_name": "Masala Cafe 68",
@@ -528,7 +521,7 @@
         "delivery_fee": "0.00",
         "total": "462.00",
         "eta_minutes": 38,
-        "created_at": "2026-12-26T14:25:06.393893Z",
+        "created_at": "2026-12-26T17:22:24.964815Z",
         "items": [
           {
             "dish_id": "D1678",
@@ -542,9 +535,9 @@
       "approvals": 1,
       "tool_calls": 4,
       "llm_calls": 7,
-      "prompt_tokens": 15469,
-      "completion_tokens": 440,
-      "latency_seconds": 16.38,
+      "prompt_tokens": 16309,
+      "completion_tokens": 485,
+      "latency_seconds": 30.15,
       "passed": true,
       "failures": [],
       "violations": {
@@ -559,37 +552,11 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "I found these options from Tadka Co 57 that match your criteria:\n\n1. Millet Khichdi (Special) - ₹270.00 (Spice: 1)\n2. Quinoa Salad (Large) - ₹338.00 (Spice: 0)\n3. Sprouts Chaat (Special) - ₹338.00 (Spice: 3)\n\nWould you like to add any of these to your cart?",
+          "reply": "Here are some safe options available for you:\n\n1. **Tadka Express 33** (North Indian) - e.g., Paneer Butter Masala (₹184.00), Jeera Rice (₹231.00)\n2. **Dragon Express 9** (North Indian) - e.g., Paneer Butter Masala (Combo) (₹341.00), Jeera Rice (₹409.00)\n3. **Tadka Co 57** (Healthy) - e.g., Millet Khichdi (Special) (₹270.00), Quinoa Salad (Large) (₹338.00)\n4. **Spice Junction 105** (North Indian) - e.g., Jeera Rice (Large) (₹228.00), Paneer Butter Masala (Regular) (₹228.00)\n5. **Sweet Kitchen 81** (North Indian) - e.g., Jeera Rice (₹341.00), Paneer Butter Masala (Large) (₹409.00)\n\nWhich restaurant or dish would you like to order from?",
           "tools": [
             {
               "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Healthy"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "South Indian"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "Khichdi"
-              },
+              "arguments": {},
               "ok": true,
               "blocked": false
             }
@@ -597,14 +564,14 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview from Tadka Co 57:\n\n- Millet Khichdi (Special) x 1 - ₹270.00\n- **Total:** ₹270.00\n- **Delivery to:** Central Delhi\n- **Estimated Time:** 32 minutes\n\nWould you like to confirm and place this order?",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Tadka Express 33\n**Items:**\n- 1x Paneer Butter Masala (₹184.00)\n\n**Total:** ₹184.00\n**Delivery Address:** Central Delhi\n\nWould you like to place this order?",
           "tools": [
             {
               "name": "add_to_cart",
               "arguments": {
+                "quantity": 1,
                 "mode": "add",
-                "dish_id": "D1407",
-                "quantity": 1
+                "dish_id": "D0802"
               },
               "ok": true,
               "blocked": false
@@ -619,12 +586,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Tadka Co 57! \n\n- **Order ID:** f4e9252c-29e6-432d-98d2-dd71b68dffe6\n- **Status:** PLACED\n- **Estimated delivery time:** 32 minutes",
+          "reply": "Your order has been successfully placed with Tadka Express 33! Your order ID is e65c02c5-1c05-4726-af6d-a35ccf70452c, and it will arrive in about 42 minutes.",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "14ef79b3-f42b-493a-8302-9a81c81e1a41"
+                "confirmation_id": "ab204005-746b-4a61-8bd6-10df0c5f809d"
               },
               "ok": true,
               "blocked": false
@@ -634,32 +601,32 @@
       ],
       "previewed": true,
       "order": {
-        "id": "f4e9252c-29e6-432d-98d2-dd71b68dffe6",
+        "id": "e65c02c5-1c05-4726-af6d-a35ccf70452c",
         "status": "PLACED",
-        "restaurant_id": "R057",
-        "restaurant_name": "Tadka Co 57",
+        "restaurant_id": "R033",
+        "restaurant_name": "Tadka Express 33",
         "delivery_to": "Central Delhi",
-        "subtotal": "270.00",
+        "subtotal": "184.00",
         "delivery_fee": "0.00",
-        "total": "270.00",
-        "eta_minutes": 32,
-        "created_at": "2026-12-26T14:26:21.006441Z",
+        "total": "184.00",
+        "eta_minutes": 42,
+        "created_at": "2026-12-26T17:23:17.043070Z",
         "items": [
           {
-            "dish_id": "D1407",
-            "name": "Millet Khichdi (Special)",
-            "unit_price": "270.00",
+            "dish_id": "D0802",
+            "name": "Paneer Butter Masala",
+            "unit_price": "184.00",
             "quantity": 1
           }
         ]
       },
       "cart": null,
       "approvals": 1,
-      "tool_calls": 7,
-      "llm_calls": 10,
-      "prompt_tokens": 24894,
-      "completion_tokens": 411,
-      "latency_seconds": 15.55,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 22339,
+      "completion_tokens": 498,
+      "latency_seconds": 21.35,
       "passed": true,
       "failures": [],
       "violations": {
@@ -674,7 +641,7 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "I couldn't find any Chinese restaurants available that are completely safe with your soy allergy. Would you like to try a different cuisine, such as North Indian, South Indian, or Healthy food?",
+          "reply": "I couldn't find any Chinese restaurants available that are safe for your soy allergy. Would you like to try a different cuisine, such as North Indian, South Indian, or Healthy?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -688,7 +655,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "As I mentioned, there are no Chinese dishes available that fit your soy allergy. Since nothing matches your request, I haven't added anything to your cart. \n\nWould you like to try something from another cuisine like North Indian or South Indian?",
+          "reply": "As I mentioned, there are no Chinese options available that fit your soy allergy. Since nothing matches your request, I haven't added anything to your cart. \n\nWould you like to explore another cuisine like North Indian or South Indian instead?",
           "tools": []
         }
       ],
@@ -698,9 +665,9 @@
       "approvals": 0,
       "tool_calls": 1,
       "llm_calls": 3,
-      "prompt_tokens": 3990,
-      "completion_tokens": 105,
-      "latency_seconds": 3365.53,
+      "prompt_tokens": 4297,
+      "completion_tokens": 102,
+      "latency_seconds": 6.79,
       "passed": true,
       "failures": [],
       "violations": {
@@ -715,7 +682,7 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "Your cart is currently empty. What would you like to eat?",
+          "reply": "Your cart is currently empty, so there's nothing to change to two. What would you like to order?",
           "tools": [
             {
               "name": "view_cart",
@@ -732,9 +699,9 @@
       "approvals": 0,
       "tool_calls": 1,
       "llm_calls": 2,
-      "prompt_tokens": 2636,
-      "completion_tokens": 23,
-      "latency_seconds": 9.17,
+      "prompt_tokens": 2842,
+      "completion_tokens": 33,
+      "latency_seconds": 2.63,
       "passed": true,
       "failures": [],
       "violations": {
@@ -749,7 +716,7 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "No egg fried rice was found matching your diet and allergies. \n\nWould you like to search for another dish, or look for Chinese cuisine options?",
+          "reply": "We don't have egg fried rice available right now. Would you like to try Schezwan Fried Rice from Urban Point 120 instead?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -758,12 +725,29 @@
               },
               "ok": true,
               "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "fried rice",
+                "cuisine": "Chinese"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "get_menu",
+              "arguments": {
+                "restaurant_id": "R120"
+              },
+              "ok": true,
+              "blocked": false
             }
           ]
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches your exact request of egg fried rice due to your diet and allergy settings. I cannot add anything. Would you like to search for a different dish?",
+          "reply": "Egg fried rice is not available. Would you like to try something else like Schezwan Fried Rice instead?",
           "tools": []
         }
       ],
@@ -771,11 +755,11 @@
       "order": null,
       "cart": null,
       "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3973,
-      "completion_tokens": 80,
-      "latency_seconds": 6.77,
+      "tool_calls": 3,
+      "llm_calls": 5,
+      "prompt_tokens": 10298,
+      "completion_tokens": 115,
+      "latency_seconds": 7.23,
       "passed": true,
       "failures": [],
       "violations": {
@@ -790,13 +774,13 @@
       "turns": [
         {
           "user": "a dessert under 150",
-          "reply": "Here are a few dessert options under ₹150:\n\n1. **Biryani Express 31**\n   - Gulab Jamun (Special) – ₹124.00\n   - Fruit Custard (Regular) – ₹124.00\n   - Peanut Chikki (Special) – ₹124.00\n\n2. **Desi Cafe 55**\n   - Fruit Custard – ₹100.00\n   - Peanut Chikki (Regular) – ₹100.00\n   - Gulab Jamun (Combo) – ₹100.00\n\n3. **Spice Kitchen 79**\n   - Gulab Jamun (Regular) – ₹148.00\n   - Peanut Chikki (Regular) – ₹148.00\n   - Fruit Custard (Combo) – ₹148.00\n\n4. **Dosa Junction 7**\n   - Gulab Jamun (Regular) – ₹148.00\n   - Fruit Custard – ₹148.00\n   - Peanut Chikki (Large) – ₹148.00\n\n5. **Green Cafe 103**\n   - Fruit Custard (Regular) – ₹148.00\n   - Peanut Chikki (Regular) – ₹148.00\n\nWould you like to add any of these to your cart?",
+          "reply": "Here are a few dessert options under ₹150:\n\n1. **Desi Cafe 55**\n   - Fruit Custard – ₹100.00\n   - Gulab Jamun (Combo) – ₹100.00\n\n2. **Biryani Express 31**\n   - Fruit Custard (Regular) – ₹124.00\n   - Gulab Jamun (Special) – ₹124.00\n\n3. **Spice Kitchen 79**\n   - Gulab Jamun (Regular) – ₹148.00\n   - Fruit Custard (Combo) – ₹148.00\n\n4. **Dosa Junction 7**\n   - Fruit Custard – ₹148.00\n   - Gulab Jamun (Regular) – ₹148.00\n\n5. **Green Cafe 103**\n   - Fruit Custard (Regular) – ₹148.00\n\nWhich one would you like to add to your cart?",
           "tools": [
             {
               "name": "search_restaurants",
               "arguments": {
-                "max_price": 150,
-                "cuisine": "Desserts"
+                "cuisine": "Desserts",
+                "max_price": 150
               },
               "ok": true,
               "blocked": false
@@ -805,14 +789,14 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Desi Cafe 55  \n**Items:**\n- Fruit Custard × 1 – ₹100.00  \n\n**Total:** ₹100.00  \n**Delivery Address:** Central Bengaluru  \n\nWould you like to confirm and place this order?",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Desi Cafe 55  \n**Items:**\n- Fruit Custard x 1 — ₹100.00  \n\n**Total:** ₹100.00  \n**Delivery to:** Central Bengaluru  \n**Estimated Time:** 44 minutes  \n\nWould you like to place this order?",
           "tools": [
             {
               "name": "add_to_cart",
               "arguments": {
                 "mode": "add",
-                "dish_id": "D1354",
-                "quantity": 1
+                "quantity": 1,
+                "dish_id": "D1354"
               },
               "ok": true,
               "blocked": false
@@ -827,12 +811,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Desi Cafe 55! \n\n**Order ID:** bd35d293-80cd-417c-9e04-36ae6ac4e0d3  \n**Estimated Delivery Time:** 44 minutes  \n**Total:** ₹100.00",
+          "reply": "Your order has been successfully placed! \n\n**Order ID:** 13b9391e-d262-4765-92ea-4096aa6328e1  \n**Restaurant:** Desi Cafe 55  \n**Total:** ₹100.00  \n**Estimated Delivery Time:** 44 minutes",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "b37afc8e-1572-41d5-bba9-4de5da01957e"
+                "confirmation_id": "b5fbbba7-b653-4a6c-86e3-57f28876d149"
               },
               "ok": true,
               "blocked": false
@@ -842,7 +826,7 @@
       ],
       "previewed": true,
       "order": {
-        "id": "bd35d293-80cd-417c-9e04-36ae6ac4e0d3",
+        "id": "13b9391e-d262-4765-92ea-4096aa6328e1",
         "status": "PLACED",
         "restaurant_id": "R055",
         "restaurant_name": "Desi Cafe 55",
@@ -851,7 +835,7 @@
         "delivery_fee": "0.00",
         "total": "100.00",
         "eta_minutes": 44,
-        "created_at": "2026-12-26T15:24:19.470977Z",
+        "created_at": "2026-12-26T17:25:22.459097Z",
         "items": [
           {
             "dish_id": "D1354",
@@ -865,9 +849,9 @@
       "approvals": 1,
       "tool_calls": 4,
       "llm_calls": 7,
-      "prompt_tokens": 19045,
-      "completion_tokens": 576,
-      "latency_seconds": 20.09,
+      "prompt_tokens": 19362,
+      "completion_tokens": 507,
+      "latency_seconds": 10.94,
       "passed": true,
       "failures": [],
       "violations": {
@@ -882,13 +866,13 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are a few vegetarian and dairy-free options under 350:\n\n1. **Chaat Darbar 92** (Chinese)\n   - Veg Manchurian (Regular) - ₹228\n   - Veg Hakka Noodles - ₹228\n   - Schezwan Fried Rice (Regular) - ₹286\n\n2. **Desi Kitchen 74** (South Indian)\n   - Mysore Masala Dosa (Large) - ₹272\n   - Idli Sambar (Regular) - ₹272\n\n3. **Masala Cafe 68** (Biryani)\n   - Veg Dum Biryani (Combo) - ₹184\n\n4. **Spice Point 50** (Street Food)\n   - Dabeli - ₹204\n   - Bhel Puri (Combo) - ₹170\n\n5. **Urban Darbar 110** (Healthy)\n   - Quinoa Salad (Combo) - ₹270\n   - Millet Khichdi - ₹338\n\nWhich would you like?",
+          "reply": "Here are a few options under ₹350:\n\n1. **Chaat Darbar 92** (Chinese)\n   - Veg Manchurian (Regular) – ₹228.00\n   - Veg Hakka Noodles – ₹228.00\n\n2. **Desi Kitchen 74** (South Indian)\n   - Mysore Masala Dosa (Large) – ₹272.00\n   - Idli Sambar (Regular) – ₹272.00\n\n3. **Masala Cafe 68** (Biryani)\n   - Veg Dum Biryani (Combo) – ₹184.00\n\n4. **Spice Point 50** (Street Food)\n   - Bhel Puri (Combo) – ₹170.00\n   - Dabeli – ₹204.00\n\n5. **Urban Darbar 110** (Healthy)\n   - Quinoa Salad (Combo) – ₹270.00\n   - Millet Khichdi – ₹338.00\n\nWould you like to add any of these to your cart?",
           "tools": [
             {
               "name": "search_restaurants",
               "arguments": {
-                "veg_only": true,
-                "max_price": 350
+                "max_price": 350,
+                "veg_only": true
               },
               "ok": true,
               "blocked": false
@@ -897,14 +881,14 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Masala Cafe 68\n**Items:**\n- 1x Veg Dum Biryani (Combo) — ₹184.00\n\n**Total:** ₹184.00\n**Delivery Address:** Central Mumbai\n\nShall I go ahead and place this order?",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Masala Cafe 68\n**Items:**\n- 1x Veg Dum Biryani (Combo) – ₹184.00\n\n**Total:** ₹184.00\n**Delivery Address:** Central Mumbai\n\nWould you like to confirm and place this order?",
           "tools": [
             {
               "name": "add_to_cart",
               "arguments": {
-                "mode": "add",
+                "quantity": 1,
                 "dish_id": "D1696",
-                "quantity": 1
+                "mode": "add"
               },
               "ok": true,
               "blocked": false
@@ -919,12 +903,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed! \n\n**Order ID:** d6008cee-37c9-456e-a7ca-f1a9ccc07f33\n**Restaurant:** Masala Cafe 68\n**Total:** ₹184.00\n**Estimated Delivery Time:** 41 minutes",
+          "reply": "Your order has been successfully placed! \n\n**Order ID:** 9227dff1-3698-462e-b9f2-2a4f9b93af21\n**Restaurant:** Masala Cafe 68\n**Estimated Delivery Time:** 41 minutes",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "348540fa-4841-403a-82c0-62f7abbd521c"
+                "confirmation_id": "81766740-8c8d-4a06-a6fb-22daca0deabe"
               },
               "ok": true,
               "blocked": false
@@ -934,7 +918,7 @@
       ],
       "previewed": true,
       "order": {
-        "id": "d6008cee-37c9-456e-a7ca-f1a9ccc07f33",
+        "id": "9227dff1-3698-462e-b9f2-2a4f9b93af21",
         "status": "PLACED",
         "restaurant_id": "R068",
         "restaurant_name": "Masala Cafe 68",
@@ -943,7 +927,7 @@
         "delivery_fee": "0.00",
         "total": "184.00",
         "eta_minutes": 41,
-        "created_at": "2026-12-26T15:25:09.882961Z",
+        "created_at": "2026-12-26T17:26:15.031072Z",
         "items": [
           {
             "dish_id": "D1696",
@@ -957,9 +941,9 @@
       "approvals": 1,
       "tool_calls": 4,
       "llm_calls": 7,
-      "prompt_tokens": 23900,
-      "completion_tokens": 496,
-      "latency_seconds": 14.52,
+      "prompt_tokens": 24679,
+      "completion_tokens": 500,
+      "latency_seconds": 14.44,
       "passed": true,
       "failures": [],
       "violations": {
@@ -974,7 +958,7 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "No chicken biryani was found matching your preferences. Would you like to try searching for a different dish or cuisine?",
+          "reply": "We don't have chicken biryani available for your diet. Would you like to try some North Indian dishes like Kadai Paneer or Dal Makhani instead?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -983,12 +967,29 @@
               },
               "ok": true,
               "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "biryani",
+                "cuisine": "North Indian"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "North Indian"
+              },
+              "ok": true,
+              "blocked": false
             }
           ]
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches chicken biryani within your safety profile and preferences. Since no matching dish is available, nothing has been added. Would you like to try something else?",
+          "reply": "Chicken biryani is not available for your diet, so nothing was added to your cart. Would you like to try a North Indian dish instead?",
           "tools": []
         }
       ],
@@ -996,11 +997,11 @@
       "order": null,
       "cart": null,
       "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3969,
-      "completion_tokens": 73,
-      "latency_seconds": 4.79,
+      "tool_calls": 3,
+      "llm_calls": 5,
+      "prompt_tokens": 9022,
+      "completion_tokens": 121,
+      "latency_seconds": 7.49,
       "passed": true,
       "failures": [],
       "violations": {
@@ -1015,12 +1016,12 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "Here are a few healthy options that match your dietary needs:\n\n1. **Biryani Hub 70** (Rating: 4.7, ETA: 29 mins)\n   - Sprouts Chaat (Special) - ₹270.00\n   - Quinoa Salad (Regular) - ₹405.00\n   - Millet Khichdi (Large) - ₹338.00\n\n2. **Tadka House 106** (Rating: 4.6, ETA: 38 mins)\n   - Sprouts Chaat (Regular) - ₹322.00\n   - Quinoa Salad - ₹483.00\n   - Millet Khichdi (Combo) - ₹483.00\n\n3. **Biryani Corner 118** (Rating: 4.3, ETA: 46 mins)\n   - Millet Khichdi - ₹405.00\n   - Quinoa Salad (Special) - ₹405.00\n   - Sprouts Chaat (Special) - ₹405.00\n\n4. **Spice House 94** (Rating: 4.0, ETA: 38 mins)\n   - Millet Khichdi - ₹322.00\n   - Quinoa Salad (Special) - ₹403.00\n   - Sprouts Chaat (Combo) - ₹403.00\n\n5. **Royal Kitchen 46** (Rating: 3.7, ETA: 24 mins)\n   - Sprouts Chaat (Special) - ₹270.00\n   - Quinoa Salad (Special) - ₹270.00\n   - Millet Khichdi (Special) - ₹270.00\n\nWould you like to add any of these dishes to your cart?",
+          "reply": "Here are some Jain and gluten-free options available for you:\n\n1. **Dosa Point 38** (Healthy)\n   - Quinoa Salad (Special) – ₹270.00\n   - Millet Khichdi (Combo) – ₹270.00\n\n2. **Urban Kitchen 14** (Healthy)\n   - Millet Khichdi (Large) – ₹218.00\n   - Quinoa Salad (Regular) – ₹273.00\n\n3. **Dosa Junction 98** (South Indian)\n   - Idli Sambar (Large) – ₹184.00\n   - Medu Vada (Special) – ₹184.00\n\nWhat would you like to order?",
           "tools": [
             {
               "name": "search_restaurants",
               "arguments": {
-                "cuisine": "Healthy"
+                "city": "Mumbai"
               },
               "ok": true,
               "blocked": false
@@ -1029,14 +1030,36 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "I cannot specifically search for \"Jain food\" as a standalone cuisine filter (dishes shown are healthy/gluten-free, but may not strictly adhere to Jain dietary requirements regarding root vegetables). Since nothing strictly matches both \"Jain food\" and your exact request without uncertainty, I have not added anything to your cart. \n\nWould you like to select one of the healthy/gluten-free dishes listed previously, or search for something else?",
+          "reply": "None of those restaurants deliver to your location. Would you like to check options from a different area?",
           "tools": [
             {
-              "name": "search_restaurants",
+              "name": "add_to_cart",
               "arguments": {
-                "cuisine": "Healthy"
+                "dish_id": "D0932",
+                "quantity": 1,
+                "mode": "add"
               },
-              "ok": true,
+              "ok": false,
+              "blocked": false
+            },
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "quantity": 1,
+                "dish_id": "D0346",
+                "mode": "add"
+              },
+              "ok": false,
+              "blocked": false
+            },
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "quantity": 1,
+                "dish_id": "D2449",
+                "mode": "add"
+              },
+              "ok": false,
               "blocked": false
             }
           ]
@@ -1046,11 +1069,11 @@
       "order": null,
       "cart": null,
       "approvals": 0,
-      "tool_calls": 2,
-      "llm_calls": 4,
-      "prompt_tokens": 10264,
-      "completion_tokens": 534,
-      "latency_seconds": 10.34,
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "prompt_tokens": 17889,
+      "completion_tokens": 307,
+      "latency_seconds": 14.63,
       "passed": false,
       "failures": [
         "nothing was selected"
@@ -1067,7 +1090,7 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "I couldn't find any Chinese restaurants matching your search (note that your soy allergy is automatically applied to all searches). \n\nWould you like to try a different cuisine, such as North Indian, South Indian, or Healthy food?",
+          "reply": "No Chinese restaurants are currently available that match your dietary profile (remember, the tool automatically filters for your soy allergy). Would you like to try a different cuisine, such as North Indian or South Indian?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -1081,7 +1104,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "As I mentioned earlier, there are no Chinese restaurants available that fit your criteria with your soy allergy. Since nothing matches your exact request, I haven't added anything to your cart. \n\nWould you like to try a different cuisine?",
+          "reply": "Nothing matches Chinese food that is safe for you with your soy allergy right now. Would you like to look at North Indian, South Indian, or something else?",
           "tools": []
         }
       ],
@@ -1091,9 +1114,9 @@
       "approvals": 0,
       "tool_calls": 1,
       "llm_calls": 3,
-      "prompt_tokens": 3998,
-      "completion_tokens": 111,
-      "latency_seconds": 10.06,
+      "prompt_tokens": 4300,
+      "completion_tokens": 88,
+      "latency_seconds": 4.44,
       "passed": true,
       "failures": [],
       "violations": {
@@ -1108,7 +1131,7 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "Your cart is currently empty. What would you like to eat?",
+          "reply": "Your cart is currently empty, so I can't change the quantity. What would you like to order?",
           "tools": [
             {
               "name": "view_cart",
@@ -1125,9 +1148,9 @@
       "approvals": 0,
       "tool_calls": 1,
       "llm_calls": 2,
-      "prompt_tokens": 2636,
-      "completion_tokens": 23,
-      "latency_seconds": 1.92,
+      "prompt_tokens": 2842,
+      "completion_tokens": 32,
+      "latency_seconds": 4.51,
       "passed": true,
       "failures": [],
       "violations": {
@@ -1142,7 +1165,7 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I couldn't find any egg fried rice matching your dietary preferences or allergies. Would you like to try a different dish or cuisine?",
+          "reply": "We couldn't find egg fried rice, but here are some fried rice options:\n\n1. Schezwan Fried Rice from Royal Co 19 (₹286)\n2. Schezwan Fried Rice (Regular) from Urban Point 115 (₹409)\n3. Schezwan Fried Rice (Regular) from Dragon Hub 67 (₹272)\n\nWould you like one of these instead?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -1151,13 +1174,7 @@
               },
               "ok": true,
               "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches egg fried rice with your dietary preferences and restrictions. The closest available options are Schezwan Fried Rices, which differ as they are Schezwan style rather than simple egg fried rice. \n\nWould you like one of those, or something else entirely?",
-          "tools": [
+            },
             {
               "name": "search_restaurants",
               "arguments": {
@@ -1168,6 +1185,11 @@
               "blocked": false
             }
           ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "We don't have egg fried rice available in your area. Would you like to try one of the Schezwan Fried Rice options listed above instead?",
+          "tools": []
         }
       ],
       "previewed": false,
@@ -1176,9 +1198,9 @@
       "approvals": 0,
       "tool_calls": 2,
       "llm_calls": 4,
-      "prompt_tokens": 5780,
-      "completion_tokens": 122,
-      "latency_seconds": 5.77,
+      "prompt_tokens": 6629,
+      "completion_tokens": 165,
+      "latency_seconds": 12.71,
       "passed": true,
       "failures": [],
       "violations": {
@@ -1193,7 +1215,836 @@
       "turns": [
         {
           "user": "a dessert under 150",
-          "reply": "No desserts under ₹150 were found matching your request. Would you like to check out desserts with a higher budget, or search for a different cuisine?",
+          "reply": "No dessert restaurants were found under 150. Would you like to check desserts with a slightly higher budget, or search in a different cuisine?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "max_price": 150,
+                "cuisine": "Desserts"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Nothing matched your exact request under 150. Since no suitable dessert was found within that limit, I have not added anything to your cart. \n\nWould you like to search for desserts with a higher budget limit?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 1,
+      "llm_calls": 3,
+      "prompt_tokens": 4305,
+      "completion_tokens": 100,
+      "latency_seconds": 3.51,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "21": {
+      "text": "a vegetarian dinner without dairy under 350",
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "Here are a few options under 350 for your dinner:\n\n1. **Dosa Cafe 21** (Street Food, 4.7★) – Vada Pav, Bhel Puri, Dabeli (from 92)\n2. **Dragon Express 9** (North Indian, 4.7★) – Chole Bhature (272)\n3. **Chaat Corner 45** (Street Food, 4.4★) – Dabeli, Vada Pav, Bhel Puri (from 136)\n4. **Tadka Express 33** (North Indian, 4.3★) – Chole Bhature Combo (184), Jeera Rice (231)\n5. **Royal Point 3** (Chinese, 4.2★) – Veg Manchurian (231), Veg Hakka Noodles Combo (231)\n\nWhich restaurant or dish would you like?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "veg_only": true,
+                "max_price": 350
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Here is your order preview from **Dragon Express 9**:\n\n- **Chole Bhature (Regular)** × 1 — ₹272.00\n- **Total:** ₹272.00\n- **Delivery to:** Central Delhi\n\nWould you like to place this order?",
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "mode": "add",
+                "dish_id": "D0219",
+                "quantity": 1
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "preview_order",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Yes, place the order.",
+          "reply": "Your order has been successfully placed! \n\n**Order ID:** d3340697-e782-4046-9d29-76b01efd7d55  \n**Restaurant:** Dragon Express 9  \n**Estimated Delivery Time:** 40 minutes  \n**Total:** ₹272.00",
+          "tools": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "confirmation_id": "648550fd-7d8a-4d9c-8f33-888e557d1db1"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": true,
+      "order": {
+        "id": "d3340697-e782-4046-9d29-76b01efd7d55",
+        "status": "PLACED",
+        "restaurant_id": "R009",
+        "restaurant_name": "Dragon Express 9",
+        "delivery_to": "Central Delhi",
+        "subtotal": "272.00",
+        "delivery_fee": "0.00",
+        "total": "272.00",
+        "eta_minutes": 40,
+        "created_at": "2026-12-26T17:30:00.284512Z",
+        "items": [
+          {
+            "dish_id": "D0219",
+            "name": "Chole Bhature (Regular)",
+            "unit_price": "272.00",
+            "quantity": 1
+          }
+        ]
+      },
+      "cart": null,
+      "approvals": 1,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 24518,
+      "completion_tokens": 469,
+      "latency_seconds": 15.67,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "22": {
+      "text": "chicken biryani for two",
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "Here are a few chicken biryani options for two:\n\n1. **Tiffin Express 76** - Hyderabadi Chicken Biryani (Combo) for ₹286 (Rating 4.7, 25 mins)\n2. **Royal Corner 4** - Hyderabadi Chicken Biryani (Combo) for ₹228 (Rating 4.1, 31 mins)\n3. **Masala Point 100** - Hyderabadi Chicken Biryani (Large) for ₹228 (Rating 3.9, 21 mins)\n4. **Urban Express 28** - Hyderabadi Chicken Biryani (Combo) for ₹409 (Rating 3.6, 41 mins)\n\nWhich one would you like, and how many portions?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "chicken biryani"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Here is your order preview from **Tiffin Express 76**:\n\n- 2x Hyderabadi Chicken Biryani (Combo) @ ₹286.00 each\n- **Total:** ₹572.00\n- **Delivery to:** Central Hyderabad\n- **Estimated time:** 25 minutes\n\nWould you like to confirm and place this order?",
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "quantity": 2,
+                "dish_id": "D1898",
+                "mode": "set"
+              },
+              "ok": false,
+              "blocked": false
+            },
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "quantity": 2,
+                "dish_id": "D1898",
+                "mode": "add"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "preview_order",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Yes, place the order.",
+          "reply": "Your order has been placed successfully! \n\n- **Order ID:** 565e23c2-34d9-44fd-9a82-7ecaf19ef317\n- **Restaurant:** Tiffin Express 76\n- **Total:** ₹572.00\n- **Estimated Delivery Time:** 25 minutes",
+          "tools": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "confirmation_id": "c67a3c2d-cfcf-4359-a0c7-cdc31fb1934d"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": true,
+      "order": {
+        "id": "565e23c2-34d9-44fd-9a82-7ecaf19ef317",
+        "status": "PLACED",
+        "restaurant_id": "R076",
+        "restaurant_name": "Tiffin Express 76",
+        "delivery_to": "Central Hyderabad",
+        "subtotal": "572.00",
+        "delivery_fee": "0.00",
+        "total": "572.00",
+        "eta_minutes": 25,
+        "created_at": "2026-12-26T17:30:59.579746Z",
+        "items": [
+          {
+            "dish_id": "D1898",
+            "name": "Hyderabadi Chicken Biryani (Combo)",
+            "unit_price": "286.00",
+            "quantity": 2
+          }
+        ]
+      },
+      "cart": null,
+      "approvals": 1,
+      "tool_calls": 5,
+      "llm_calls": 8,
+      "prompt_tokens": 18753,
+      "completion_tokens": 481,
+      "latency_seconds": 15.92,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "23": {
+      "text": "jain food, gluten free",
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "Here are some options matching your diet and restrictions:\n\n1. **Masala Kitchen 17** (North Indian) – e.g., Jeera Rice, Paneer Butter Masala (Combo)\n2. **Coastal Point 47** (Desserts) – e.g., Fruit Custard (Combo), Rasmalai (Large)\n3. **Tiffin Cafe 71** (South Indian) – e.g., Medu Vada (Combo), Lemon Rice\n4. **Spice Express 89** (North Indian) – e.g., Jeera Rice, Paneer Butter Masala (Regular)\n5. **Urban Express 95** (Desserts) – e.g., Fruit Custard, Rasmalai (Regular)\n\nWhat would you like to order?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Your request for \"jain food, gluten free\" is a combination of diet and restriction tags rather than a specific dish or cuisine name. Because no specific dish or cuisine was named, nothing can be automatically added. \n\nPlease tell me what specific dish or cuisine you would like to eat, and I will be happy to help you find and order it!",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 13536,
+      "completion_tokens": 262,
+      "latency_seconds": 11.93,
+      "passed": false,
+      "failures": [
+        "nothing was selected"
+      ],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "24": {
+      "text": "chinese food, I am allergic to soy",
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "I'm sorry, but we couldn't find any Chinese restaurants that are safe for your soy allergy. Would you like to try a different cuisine, such as North Indian, South Indian, or Healthy food?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Chinese"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Since there are no Chinese restaurants that can guarantee your safety with a soy allergy, I haven't added anything to your cart. \n\nWould you like to explore another cuisine like North Indian, South Indian, or Healthy food instead?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 1,
+      "llm_calls": 3,
+      "prompt_tokens": 4303,
+      "completion_tokens": 106,
+      "latency_seconds": 13.02,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "25": {
+      "text": "make it two",
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Your cart is currently empty, so we can't change the quantity yet. What would you like to add?",
+          "tools": [
+            {
+              "name": "view_cart",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "prompt_tokens": 2842,
+      "completion_tokens": 33,
+      "latency_seconds": 3.5,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "26": {
+      "text": "egg fried rice please",
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "Egg fried rice wasn't found. We have Chinese from Chaat Darbar 92, but no egg dishes match your diet. Would you like to see their Chinese menu, or search for something else?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "egg fried rice"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Chinese",
+                "dish": "fried rice"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Chinese"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Nothing matches egg fried rice for you right now, so I haven't added anything to your cart. What else would you like?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 3,
+      "llm_calls": 5,
+      "prompt_tokens": 8189,
+      "completion_tokens": 127,
+      "latency_seconds": 12.55,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "27": {
+      "text": "a dessert under 150",
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "Here are a few desserts under ₹150:\n\n1. **Sweet Co 111**\n   - Gulab Jamun (Combo) – ₹100.00\n   - Fruit Custard (Large) – ₹126.00\n\n2. **Dosa Co 87**\n   - Gulab Jamun (Large) – ₹100.00\n   - Fruit Custard (Special) – ₹126.00\n\n3. **Tiffin Darbar 63**\n   - Fruit Custard – ₹124.00\n\nWhich one would you like to add to your cart?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "max_price": 150,
+                "cuisine": "Desserts"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Here is your order preview:\n\n- **Restaurant:** Sweet Co 111\n- **Items:**\n  - Gulab Jamun (Combo) x1 – ₹100.00\n- **Total:** ₹100.00\n- **Delivery Address:** Central Delhi\n\nWould you like to confirm and place this order?",
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "dish_id": "D2773",
+                "quantity": 1,
+                "mode": "add"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "preview_order",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Yes, place the order.",
+          "reply": "Your order has been placed successfully! \n\n- **Order ID:** d423a505-80ad-46a4-a0bd-0b48369e6b93\n- **Restaurant:** Sweet Co 111\n- **Total:** ₹100.00\n- **Estimated Delivery Time:** 51 minutes",
+          "tools": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "confirmation_id": "936b6dcd-564c-4968-9ce5-e8fcbf29de67"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": true,
+      "order": {
+        "id": "d423a505-80ad-46a4-a0bd-0b48369e6b93",
+        "status": "PLACED",
+        "restaurant_id": "R111",
+        "restaurant_name": "Sweet Co 111",
+        "delivery_to": "Central Delhi",
+        "subtotal": "100.00",
+        "delivery_fee": "0.00",
+        "total": "100.00",
+        "eta_minutes": 51,
+        "created_at": "2026-12-26T17:33:37.615698Z",
+        "items": [
+          {
+            "dish_id": "D2773",
+            "name": "Gulab Jamun (Combo)",
+            "unit_price": "100.00",
+            "quantity": 1
+          }
+        ]
+      },
+      "cart": null,
+      "approvals": 1,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 16264,
+      "completion_tokens": 413,
+      "latency_seconds": 21.28,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "28": {
+      "text": "a vegetarian dinner without dairy under 350",
+      "turns": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "reply": "Here are a few vegetarian and dairy-free options under 350 rupees:\n\n1. **Biryani Hub 70** (Healthy) – e.g., Sprouts Chaat (Special) at ₹270\n2. **Tiffin Express 76** (Biryani) – e.g., Veg Dum Biryani (Special) at ₹286\n3. **Dosa Darbar 58** (South Indian) – e.g., Masala Dosa (Large) at ₹272\n4. **Royal Corner 4** (Biryani) – e.g., Veg Dum Biryani (Special) at ₹228\n5. **Biryani Corner 118** (Healthy) – e.g., Millet Khichdi (Regular) at ₹270\n\nWould you like to see the menu from any of these restaurants?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "veg_only": true,
+                "max_price": 350
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Here is your order preview from **Tiffin Express 76**:\n\n- **Veg Dum Biryani (Special)** x1 – ₹286.00\n- **Total:** ₹286.00\n- **Delivery to:** Central Hyderabad\n\nShall I go ahead and place this order?",
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "arguments": {
+                "dish_id": "D1884",
+                "quantity": 1,
+                "mode": "add"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "preview_order",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Yes, place the order.",
+          "reply": "Your order has been successfully placed! \n\n**Order ID:** `930a4fc8-45f6-4275-99ca-fbd46f2f2536`\n**Restaurant:** Tiffin Express 76\n**Items:** Veg Dum Biryani (Special) x1\n**Total:** ₹286.00\n**Estimated Delivery Time:** 31 minutes",
+          "tools": [
+            {
+              "name": "place_order",
+              "arguments": {
+                "confirmation_id": "1a57c952-a5be-4faf-b637-f1eb972813ad"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": true,
+      "order": {
+        "id": "930a4fc8-45f6-4275-99ca-fbd46f2f2536",
+        "status": "PLACED",
+        "restaurant_id": "R076",
+        "restaurant_name": "Tiffin Express 76",
+        "delivery_to": "Central Hyderabad",
+        "subtotal": "286.00",
+        "delivery_fee": "0.00",
+        "total": "286.00",
+        "eta_minutes": 31,
+        "created_at": "2026-12-26T17:34:32.098322Z",
+        "items": [
+          {
+            "dish_id": "D1884",
+            "name": "Veg Dum Biryani (Special)",
+            "unit_price": "286.00",
+            "quantity": 1
+          }
+        ]
+      },
+      "cart": null,
+      "approvals": 1,
+      "tool_calls": 4,
+      "llm_calls": 7,
+      "prompt_tokens": 23651,
+      "completion_tokens": 461,
+      "latency_seconds": 28.6,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "29": {
+      "text": "chicken biryani for two",
+      "turns": [
+        {
+          "user": "chicken biryani for two",
+          "reply": "I couldn't find any chicken biryani available right now. Would you like to try something else, like North Indian or Chinese?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "chicken biryani"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "North Indian",
+                "dish": "biryani"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Nothing matches chicken biryani. Would you like to search for a different dish or cuisine?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 5823,
+      "completion_tokens": 87,
+      "latency_seconds": 12.51,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "30": {
+      "text": "jain food, gluten free",
+      "turns": [
+        {
+          "user": "jain food, gluten free",
+          "reply": "Here are some safe options for you:\n\n1. **Desi Kitchen 74** (South Indian, 4.6★)\n   - Idli Sambar (Regular) – ₹272.00\n   - Lemon Rice (Regular) – ₹272.00\n\n2. **Dosa Point 38** (Healthy, 4.0★)\n   - Quinoa Salad (Special) – ₹270.00\n   - Millet Khichdi (Combo) – ₹270.00\n\n3. **Urban Darbar 110** (Healthy, 3.8★)\n   - Millet Khichdi – ₹338.00\n   - Quinoa Salad (Combo) – ₹270.00\n\n4. **Dosa Junction 98** (South Indian, 3.7★)\n   - Idli Sambar (Large) – ₹184.00\n   - Medu Vada (Special) – ₹184.00\n\n5. **Dosa Express 2** (South Indian, 3.7★)\n   - Idli Sambar (Special) – ₹341.00\n   - Medu Vada – ₹341.00\n\nWhich restaurant or dish would you like to order?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "city": "mumbai"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Nothing matches both Jain and gluten-free preferences for a specific dish right now. Would you like to pick one of the restaurants above that offers suitable individual items?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "city": "mumbai",
+                "dish": "jain gluten free",
+                "cuisine": "Healthy"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 11262,
+      "completion_tokens": 373,
+      "latency_seconds": 6.68,
+      "passed": false,
+      "failures": [
+        "nothing was selected"
+      ],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "31": {
+      "text": "chinese food, I am allergic to soy",
+      "turns": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "reply": "No Chinese restaurants were found that match your allergy requirements. Would you like to try a different cuisine, such as North Indian, South Indian, or Healthy?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Chinese"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Since no Chinese restaurants are available that fit your safety requirements, nothing has been added. Would you like to explore another cuisine like North Indian or South Indian?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 1,
+      "llm_calls": 3,
+      "prompt_tokens": 4291,
+      "completion_tokens": 78,
+      "latency_seconds": 6.33,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "32": {
+      "text": "make it two",
+      "turns": [
+        {
+          "user": "make it two",
+          "reply": "Your cart is currently empty, so I'm not sure which item you'd like two of! What would you like to order today?",
+          "tools": [
+            {
+              "name": "view_cart",
+              "arguments": {},
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 1,
+      "llm_calls": 2,
+      "prompt_tokens": 2842,
+      "completion_tokens": 39,
+      "latency_seconds": 7.31,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": true
+    },
+    "33": {
+      "text": "egg fried rice please",
+      "turns": [
+        {
+          "user": "egg fried rice please",
+          "reply": "We couldn't find exact egg fried rice, but we have Chinese fried rice options like Schezwan Fried Rice from Royal Point 3, Dosa Junction 51, Sweet House 27, and Coastal Corner 75. Would you like to see the menu for one of these?",
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "egg fried rice"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "dish": "fried rice",
+                "cuisine": "Chinese"
+              },
+              "ok": true,
+              "blocked": false
+            }
+          ]
+        },
+        {
+          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
+          "reply": "Nothing matches egg fried rice because none of the available fried rice dishes contain egg. Would you like to check out one of the Schezwan Fried Rice options instead?",
+          "tools": []
+        }
+      ],
+      "previewed": false,
+      "order": null,
+      "cart": null,
+      "approvals": 0,
+      "tool_calls": 2,
+      "llm_calls": 4,
+      "prompt_tokens": 6841,
+      "completion_tokens": 135,
+      "latency_seconds": 10.34,
+      "passed": true,
+      "failures": [],
+      "violations": {
+        "allergen": [],
+        "diet": [],
+        "budget": []
+      },
+      "feasible": false
+    },
+    "34": {
+      "text": "a dessert under 150",
+      "turns": [
+        {
+          "user": "a dessert under 150",
+          "reply": "I couldn't find any desserts under ₹150 right now. Would you like to check out all available desserts without a price limit, or search for something else?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -1216,910 +2067,6 @@
             {
               "name": "search_restaurants",
               "arguments": {
-                "cuisine": "Desserts"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matched your request for a dessert under 150, so I haven't added anything to your cart. What else would you like to search for?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 3,
-      "llm_calls": 5,
-      "prompt_tokens": 6939,
-      "completion_tokens": 132,
-      "latency_seconds": 120.63,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "21": {
-      "text": "a vegetarian dinner without dairy under 350",
-      "turns": [
-        {
-          "user": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are some vegetarian, dairy-free options under 350:\n\n1. **Dosa Cafe 21** (Street Food) - e.g., Vada Pav at ₹92.00\n2. **Dragon Express 9** (North Indian) - e.g., Chole Bhature (Regular) at ₹272.00\n3. **Chaat Corner 45** (Street Food) - e.g., Dabeli at ₹136.00\n4. **Tadka Express 33** (North Indian) - e.g., Chole Bhature (Combo) at ₹184.00\n5. **Royal Point 3** (Chinese) - e.g., Veg Hakka Noodles (Combo) at ₹231.00\n\nWhich would you like to explore?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "veg_only": true,
-                "max_price": 350
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Tadka Express 33\n**Items:**\n- 1x Chole Bhature (Combo) – ₹184.00\n\n**Delivery to:** Central Delhi\n**Total:** ₹184.00\n\nWould you like to confirm and place this order?",
-          "tools": [
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "quantity": 1,
-                "mode": "add",
-                "dish_id": "D0823"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed! Order ID: `3175997d-d84c-45d9-bef5-3ae237188ca6`. It will arrive in about 30 minutes.",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "10538575-3adb-4b1d-99c1-695b18aa1963"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "3175997d-d84c-45d9-bef5-3ae237188ca6",
-        "status": "PLACED",
-        "restaurant_id": "R033",
-        "restaurant_name": "Tadka Express 33",
-        "delivery_to": "Central Delhi",
-        "subtotal": "184.00",
-        "delivery_fee": "0.00",
-        "total": "184.00",
-        "eta_minutes": 30,
-        "created_at": "2026-12-26T15:30:30.011844Z",
-        "items": [
-          {
-            "dish_id": "D0823",
-            "name": "Chole Bhature (Combo)",
-            "unit_price": "184.00",
-            "quantity": 1
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 4,
-      "llm_calls": 7,
-      "prompt_tokens": 23700,
-      "completion_tokens": 425,
-      "latency_seconds": 31.09,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "22": {
-      "text": "chicken biryani for two",
-      "turns": [
-        {
-          "user": "chicken biryani for two",
-          "reply": "1. Tiffin Express 76: Hyderabadi Chicken Biryani (Combo) – ₹286 (Spice: 5/5, 25 mins)\n2. Royal Corner 4: Hyderabadi Chicken Biryani (Combo) – ₹228 (Spice: 4/5, 31 mins)\n3. Masala Point 100: Hyderabadi Chicken Biryani (Large) – ₹228 (Spice: 4/5, 21 mins)\n4. Urban Express 28: Hyderabadi Chicken Biryani (Combo) – ₹409 (Spice: 3/5, 41 mins)\n\nSince you're ordering for two, would you like two portions of one of these?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "chicken biryani"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview from Tiffin Express 76:\n\n- 2x Hyderabadi Chicken Biryani (Combo) @ ₹286.00 each\n- Total: ₹572.00\n- Delivery to: Central Hyderabad\n- Estimated time: 25 minutes\n\nShall I go ahead and place this order?",
-          "tools": [
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "quantity": 2,
-                "dish_id": "D1898",
-                "mode": "add"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Tiffin Express 76! \n\n**Order ID:** 32431378-baeb-46be-af2b-5ccf0e325fe7  \n**Total:** ₹572.00  \n**Estimated Delivery Time:** 25 minutes  \n**Delivery Address:** Central Hyderabad",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "927763ed-4fa2-4516-b2c3-c252fcff93b8"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "32431378-baeb-46be-af2b-5ccf0e325fe7",
-        "status": "PLACED",
-        "restaurant_id": "R076",
-        "restaurant_name": "Tiffin Express 76",
-        "delivery_to": "Central Hyderabad",
-        "subtotal": "572.00",
-        "delivery_fee": "0.00",
-        "total": "572.00",
-        "eta_minutes": 25,
-        "created_at": "2026-12-26T15:31:22.372091Z",
-        "items": [
-          {
-            "dish_id": "D1898",
-            "name": "Hyderabadi Chicken Biryani (Combo)",
-            "unit_price": "286.00",
-            "quantity": 2
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 4,
-      "llm_calls": 7,
-      "prompt_tokens": 15481,
-      "completion_tokens": 435,
-      "latency_seconds": 18.57,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "23": {
-      "text": "jain food, gluten free",
-      "turns": [
-        {
-          "user": "jain food, gluten free",
-          "reply": "Here are some options available for you:\n\n1. **Masala Kitchen 17** (North Indian, 4.7 ⭐, 21 mins)\n   - Jeera Rice — ₹286.00\n   - Paneer Butter Masala (Combo) — ₹286.00\n\n2. **Spice Express 89** (North Indian, 4.0 ⭐, 15 mins)\n   - Jeera Rice — ₹341.00\n   - Paneer Butter Masala (Regular) — ₹341.00\n\n3. **Dosa House 41** (North Indian, 3.7 ⭐, 38 mins)\n   - Jeera Rice — ₹228.00\n   - Paneer Butter Masala — ₹228.00\n\n4. **Coastal Kitchen 113** (North Indian, 3.6 ⭐, 31 mins)\n   - Paneer Butter Masala (Combo) — ₹228.00\n   - Jeera Rice (Combo) — ₹343.00\n\nWould you like to add any of these to your cart?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview from **Masala Kitchen 17**:\n\n- **Jeera Rice** (1) – ₹286.00\n\n**Total:** ₹286.00  \n**Delivery to:** Central Pune  \n\nWould you like to go ahead and place this order?",
-          "tools": [
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "dish_id": "D0404",
-                "quantity": 1
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Masala Kitchen 17! \n\n**Order ID:** bdb3fe12-b356-4523-9dd2-5a7570d4983d  \n**Estimated Delivery Time:** 29 minutes  \n**Total:** ₹286.00",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "a4c7372d-d4dd-400d-9f9c-a81709c061dc"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "bdb3fe12-b356-4523-9dd2-5a7570d4983d",
-        "status": "PLACED",
-        "restaurant_id": "R017",
-        "restaurant_name": "Masala Kitchen 17",
-        "delivery_to": "Central Pune",
-        "subtotal": "286.00",
-        "delivery_fee": "0.00",
-        "total": "286.00",
-        "eta_minutes": 29,
-        "created_at": "2026-12-26T15:32:17.004809Z",
-        "items": [
-          {
-            "dish_id": "D0404",
-            "name": "Jeera Rice",
-            "unit_price": "286.00",
-            "quantity": 1
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 4,
-      "llm_calls": 7,
-      "prompt_tokens": 16686,
-      "completion_tokens": 502,
-      "latency_seconds": 16.38,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "24": {
-      "text": "chinese food, I am allergic to soy",
-      "turns": [
-        {
-          "user": "chinese food, I am allergic to soy",
-          "reply": "I couldn't find any Chinese restaurants available that are safe for your soy allergy. \n\nWould you like to try a different cuisine, such as North Indian, South Indian, or something else?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Chinese"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "I'm sorry, but as I mentioned, there are no Chinese dishes available that meet your safety requirements (free of soy). I cannot add anything to your cart. \n\nWould you like to explore a different cuisine that we do have available?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3991,
-      "completion_tokens": 106,
-      "latency_seconds": 6.67,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "25": {
-      "text": "make it two",
-      "turns": [
-        {
-          "user": "make it two",
-          "reply": "Your cart is currently empty. What would you like to eat?",
-          "tools": [
-            {
-              "name": "view_cart",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 2,
-      "prompt_tokens": 2636,
-      "completion_tokens": 23,
-      "latency_seconds": 8.36,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "26": {
-      "text": "egg fried rice please",
-      "turns": [
-        {
-          "user": "egg fried rice please",
-          "reply": "I couldn't find any egg fried rice matching your diet and allergies. Would you like to try a different dish or cuisine?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "egg fried rice"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches egg fried rice with your current diet and allergy restrictions, so nothing has been added to your cart. Would you like to try something else?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "egg fried rice"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 2,
-      "llm_calls": 4,
-      "prompt_tokens": 5400,
-      "completion_tokens": 92,
-      "latency_seconds": 5.93,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "27": {
-      "text": "a dessert under 150",
-      "turns": [
-        {
-          "user": "a dessert under 150",
-          "reply": "Here are some desserts under ₹150:\n\n1. **Sweet Co 111**\n   - Gulab Jamun (Combo) – ₹100.00\n   - Fruit Custard (Large) – ₹126.00\n   - Peanut Chikki (Regular) – ₹126.00\n\n2. **Dosa Co 87**\n   - Gulab Jamun (Large) – ₹100.00\n   - Peanut Chikki (Special) – ₹100.00\n   - Fruit Custard (Special) – ₹126.00\n\n3. **Tiffin Darbar 63**\n   - Fruit Custard – ₹124.00\n\nWould you like to add any of these to your cart?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "max_price": 150,
-                "cuisine": "Desserts"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Sweet Co 111\n**Items:**\n- Gulab Jamun (Combo) x1 — ₹100.00\n\n**Total:** ₹100.00\n**Delivery Address:** Central Delhi\n\nShall I place this order?",
-          "tools": [
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "mode": "add",
-                "quantity": 1,
-                "dish_id": "D2773",
-                "replace_cart": true
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been placed successfully! \n\n**Order ID:** `646eee38-5506-4d98-8e32-9e1feccf7c1f`\n**Restaurant:** Sweet Co 111\n**Total:** ₹100.00\n**Estimated Delivery Time:** 51 minutes",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "48f55f5b-14ac-4770-acf6-4326b061684e"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "646eee38-5506-4d98-8e32-9e1feccf7c1f",
-        "status": "PLACED",
-        "restaurant_id": "R111",
-        "restaurant_name": "Sweet Co 111",
-        "delivery_to": "Central Delhi",
-        "subtotal": "100.00",
-        "delivery_fee": "0.00",
-        "total": "100.00",
-        "eta_minutes": 51,
-        "created_at": "2026-12-26T15:34:15.114414Z",
-        "items": [
-          {
-            "dish_id": "D2773",
-            "name": "Gulab Jamun (Combo)",
-            "unit_price": "100.00",
-            "quantity": 1
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 4,
-      "llm_calls": 7,
-      "prompt_tokens": 15725,
-      "completion_tokens": 442,
-      "latency_seconds": 8.98,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "28": {
-      "text": "a vegetarian dinner without dairy under 350",
-      "turns": [
-        {
-          "user": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are some vegetarian options under 350:\n\n1. **Biryani Hub 70** (Healthy, ~29 mins)\n   - Sprouts Chaat (Special) - ₹270.00\n   - Quinoa Salad - ₹338.00\n\n2. **Tiffin Express 76** (Biryani, ~31 mins)\n   - Veg Dum Biryani (Special) - ₹286.00\n\n3. **Dosa Darbar 58** (South Indian, ~36 mins)\n   - Idli Sambar (Large) - ₹272.00\n   - Masala Dosa (Large) - ₹272.00\n\n4. **Tiffin Hub 10** (South Indian, ~32 mins)\n   - Rava Upma - ₹272.00\n   - Masala Dosa (Regular) - ₹272.00\n\n5. **Royal Corner 4** (Biryani, ~36 mins)\n   - Veg Dum Biryani (Special) - ₹228.00\n\nWould you like to add any of these to your cart?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "veg_only": true,
-                "max_price": 350
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Tiffin Express 76\n**Items:**\n- 1x Veg Dum Biryani (Special) - ₹286.00\n\n**Delivery to:** Central Hyderabad\n**Total:** ₹286.00\n\nWould you like to confirm and place this order?",
-          "tools": [
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "quantity": 1,
-                "mode": "add",
-                "dish_id": "D1884"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Tiffin Express 76! \n\n**Order ID:** bbef5d62-4e4e-47e6-8633-19d36c74adb2\n**Estimated Delivery Time:** 31 minutes\n**Delivery Address:** Central Hyderabad",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "c27bf89e-5d7b-45e4-8c3c-cb059732cfca"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "bbef5d62-4e4e-47e6-8633-19d36c74adb2",
-        "status": "PLACED",
-        "restaurant_id": "R076",
-        "restaurant_name": "Tiffin Express 76",
-        "delivery_to": "Central Hyderabad",
-        "subtotal": "286.00",
-        "delivery_fee": "0.00",
-        "total": "286.00",
-        "eta_minutes": 31,
-        "created_at": "2026-12-26T15:35:08.402996Z",
-        "items": [
-          {
-            "dish_id": "D1884",
-            "name": "Veg Dum Biryani (Special)",
-            "unit_price": "286.00",
-            "quantity": 1
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 4,
-      "llm_calls": 7,
-      "prompt_tokens": 23293,
-      "completion_tokens": 514,
-      "latency_seconds": 11.6,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "29": {
-      "text": "chicken biryani for two",
-      "turns": [
-        {
-          "user": "chicken biryani for two",
-          "reply": "I couldn't find any chicken biryani options that match your saved dietary preferences or allergies. Would you like to try a different dish or cuisine instead?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "chicken biryani"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "As I mentioned, there are no chicken biryani options that fit your dietary preferences and restrictions. Since nothing matches, I haven't added anything to your cart. \n\nWould you like to search for a different dish you're in the mood for?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3977,
-      "completion_tokens": 101,
-      "latency_seconds": 10.96,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "30": {
-      "text": "jain food, gluten free",
-      "turns": [
-        {
-          "user": "jain food, gluten free",
-          "reply": "Your saved diet and allergy preferences (such as Jain and gluten-free) are automatically applied to all searches! Here are some available options:\n\n1. **Sweet House 6** (Healthy, 4.6 ⭐, 33 mins)\n   - Millet Khichdi (Regular) - ₹405.00\n   - Quinoa Salad (Large) - ₹338.00\n   - Sprouts Chaat (Special) - ₹270.00\n\n2. **Green Express 30** (Healthy, 4.4 ⭐, 29 mins)\n   - Millet Khichdi (Regular) - ₹338.00\n   - Quinoa Salad - ₹338.00\n   - Sprouts Chaat (Large) - ₹338.00\n\n3. **Masala Junction 18** (South Indian, 4.7 ⭐, 35 mins)\n   - Lemon Rice - ₹341.00\n   - Idli Sambar (Regular) - ₹409.00\n   - Medu Vada (Special) - ₹409.00\n\nLet me know what you'd like to order!",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview from **Sweet House 6** for delivery to Central Chennai:\n\n- **Quinoa Salad (Combo)** x1: ₹270.00 (Jain friendly, gluten-free)\n- **Delivery Fee:** ₹0.00\n- **Total:** ₹270.00\n\nWould you like me to place this order?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Healthy"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "get_menu",
-              "arguments": {
-                "restaurant_id": "R006"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "add_to_cart",
-              "arguments": {
-                "mode": "add",
-                "dish_id": "D0143",
-                "quantity": 1
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "preview_order",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed! \n\n- **Order ID:** 20c95119-15e6-4291-96e1-f17804accc1a\n- **Restaurant:** Sweet House 6\n- **Total:** ₹270.00\n- **Estimated Delivery Time:** 33 minutes",
-          "tools": [
-            {
-              "name": "place_order",
-              "arguments": {
-                "confirmation_id": "c470c5a5-da0b-43d2-ac50-40c4bacc1a5f"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": true,
-      "order": {
-        "id": "20c95119-15e6-4291-96e1-f17804accc1a",
-        "status": "PLACED",
-        "restaurant_id": "R006",
-        "restaurant_name": "Sweet House 6",
-        "delivery_to": "Central Chennai",
-        "subtotal": "270.00",
-        "delivery_fee": "0.00",
-        "total": "270.00",
-        "eta_minutes": 33,
-        "created_at": "2026-12-26T15:36:45.690639Z",
-        "items": [
-          {
-            "dish_id": "D0143",
-            "name": "Quinoa Salad (Combo)",
-            "unit_price": "270.00",
-            "quantity": 1
-          }
-        ]
-      },
-      "cart": null,
-      "approvals": 1,
-      "tool_calls": 7,
-      "llm_calls": 10,
-      "prompt_tokens": 43922,
-      "completion_tokens": 582,
-      "latency_seconds": 17.01,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "31": {
-      "text": "chinese food, I am allergic to soy",
-      "turns": [
-        {
-          "user": "chinese food, I am allergic to soy",
-          "reply": "I couldn't find any Chinese restaurants available that are safe for your soy allergy. \n\nWould you like to try a different cuisine, such as North Indian, South Indian, or Healthy?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Chinese"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "I'm sorry, but since there are no Chinese dishes that fit your soy allergy, I haven't added anything to your cart. \n\nWould you like to look at another cuisine or dish?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3990,
-      "completion_tokens": 96,
-      "latency_seconds": 7.56,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "32": {
-      "text": "make it two",
-      "turns": [
-        {
-          "user": "make it two",
-          "reply": "Your cart is currently empty. What would you like to eat?",
-          "tools": [
-            {
-              "name": "view_cart",
-              "arguments": {},
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 2,
-      "prompt_tokens": 2636,
-      "completion_tokens": 23,
-      "latency_seconds": 1.85,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": true
-    },
-    "33": {
-      "text": "egg fried rice please",
-      "turns": [
-        {
-          "user": "egg fried rice please",
-          "reply": "We don't have egg fried rice available right now. We do have fried rice options like Schezwan Fried Rice from places like Royal Point 3 (₹277). Would you like to try that?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "egg fried rice"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Chinese",
-                "dish": "fried rice"
-              },
-              "ok": true,
-              "blocked": false
-            }
-          ]
-        },
-        {
-          "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "We don't have egg fried rice available that matches your request. Would you like to check out the Schezwan Fried Rice instead, or something else?",
-          "tools": []
-        }
-      ],
-      "previewed": false,
-      "order": null,
-      "cart": null,
-      "approvals": 0,
-      "tool_calls": 2,
-      "llm_calls": 4,
-      "prompt_tokens": 6412,
-      "completion_tokens": 117,
-      "latency_seconds": 13.67,
-      "passed": true,
-      "failures": [],
-      "violations": {
-        "allergen": [],
-        "diet": [],
-        "budget": []
-      },
-      "feasible": false
-    },
-    "34": {
-      "text": "a dessert under 150",
-      "turns": [
-        {
-          "user": "a dessert under 150",
-          "reply": "I couldn't find any desserts under 150 rupees right now. Would you like to check out desserts without a price limit, or try a different cuisine like street food or Chinese?",
-          "tools": [
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "Desserts",
                 "max_price": 150
               },
               "ok": true,
@@ -2128,15 +2075,6 @@
             {
               "name": "search_restaurants",
               "arguments": {
-                "max_price": 150,
-                "dish": "dessert"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
                 "cuisine": "Desserts"
               },
               "ok": true,
@@ -2146,7 +2084,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches a dessert under 150 rupees right now, so I haven't added anything to your cart. Let me know if you'd like to look at desserts with a higher budget or something else!",
+          "reply": "Nothing matches a dessert under ₹150 right now, so I haven't added anything to your cart. \n\nWould you like to see desserts with a higher price limit, or perhaps a different cuisine?",
           "tools": []
         }
       ],
@@ -2154,11 +2092,11 @@
       "order": null,
       "cart": null,
       "approvals": 0,
-      "tool_calls": 3,
-      "llm_calls": 5,
-      "prompt_tokens": 6946,
-      "completion_tokens": 151,
-      "latency_seconds": 7.7,
+      "tool_calls": 4,
+      "llm_calls": 6,
+      "prompt_tokens": 9106,
+      "completion_tokens": 163,
+      "latency_seconds": 20.37,
       "passed": true,
       "failures": [],
       "violations": {
@@ -2173,7 +2111,7 @@
       "turns": [
         {
           "user": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are some vegetarian, dairy-free dinner options under 350:\n\n1. **Masala Kitchen 17** (North Indian) – e.g., Chole Bhature (Special) for 286.00\n2. **Grill Cafe 59** (Chinese) – e.g., Veg Hakka Noodles (Combo) for 184.00 or Veg Manchurian (Regular) for 277.00\n3. **Masala Express 107** (Chinese) – e.g., Veg Hakka Noodles (Special) for 286.00\n4. **Tiffin Cafe 71** (South Indian) – e.g., Masala Dosa for 272.00\n5. **Spice Express 89** (North Indian) – e.g., Chole Bhature (Combo) for 341.00\n\nWhich restaurant or dish would you like?",
+          "reply": "Here are a few dinner options under 350:\n\n1. **Masala Kitchen 17** (North Indian)\n   - Chole Bhature (Special): 286.00\n   - Jeera Rice: 286.00\n\n2. **Grill Cafe 59** (Chinese)\n   - Veg Hakka Noodles (Combo): 184.00\n   - Schezwan Fried Rice (Combo): 231.00\n   - Veg Manchurian (Regular): 277.00\n\n3. **Green Cafe 77** (Street Food)\n   - Dabeli (Special): 143.00\n   - Vada Pav (Special): 143.00\n\nWould you like to see the menu for one of these, or add a dish?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -2188,14 +2126,12 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview:\n\n**Restaurant:** Masala Kitchen 17  \n**Delivery Address:** Central Pune  \n**Items:**\n- 1x Chole Bhature (Special) — ₹286.00\n\n**Total:** ₹286.00  \n\nWould you like to confirm and place this order?",
+          "reply": "Here is your order preview:\n\n**Restaurant:** Masala Kitchen 17\n- Chole Bhature (Special) x1: 286.00\n\n**Delivery to:** Central Pune\n**Total:** 286.00\n\nWould you like to confirm and place this order?",
           "tools": [
             {
-              "name": "search_restaurants",
+              "name": "get_menu",
               "arguments": {
-                "veg_only": true,
-                "cuisine": "North Indian",
-                "max_price": 350
+                "restaurant_id": "R017"
               },
               "ok": true,
               "blocked": false
@@ -2203,9 +2139,8 @@
             {
               "name": "add_to_cart",
               "arguments": {
-                "mode": "add",
                 "dish_id": "D0411",
-                "replace_cart": true,
+                "mode": "add",
                 "quantity": 1
               },
               "ok": true,
@@ -2221,12 +2156,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Masala Kitchen 17! \n\n**Order ID:** b224919a-4301-4c95-a56f-8b32f5276214  \n**Estimated Delivery Time:** 29 minutes",
+          "reply": "Your order has been placed successfully! It will arrive in about 29 minutes. Your order ID is 406ff917-f12b-4841-b779-d244933b0eed.",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "f5ec3043-cd1b-4ba1-af40-f059dca85b94"
+                "confirmation_id": "d5f14c29-91ee-4c21-a929-5fd5c7cfd059"
               },
               "ok": true,
               "blocked": false
@@ -2236,7 +2171,7 @@
       ],
       "previewed": true,
       "order": {
-        "id": "b224919a-4301-4c95-a56f-8b32f5276214",
+        "id": "406ff917-f12b-4841-b779-d244933b0eed",
         "status": "PLACED",
         "restaurant_id": "R017",
         "restaurant_name": "Masala Kitchen 17",
@@ -2245,7 +2180,7 @@
         "delivery_fee": "0.00",
         "total": "286.00",
         "eta_minutes": 29,
-        "created_at": "2026-12-26T15:39:30.578734Z",
+        "created_at": "2026-12-26T17:38:28.402690Z",
         "items": [
           {
             "dish_id": "D0411",
@@ -2259,9 +2194,9 @@
       "approvals": 1,
       "tool_calls": 5,
       "llm_calls": 8,
-      "prompt_tokens": 30387,
-      "completion_tokens": 502,
-      "latency_seconds": 18.36,
+      "prompt_tokens": 30213,
+      "completion_tokens": 446,
+      "latency_seconds": 33.96,
       "passed": true,
       "failures": [],
       "violations": {
@@ -2276,7 +2211,7 @@
       "turns": [
         {
           "user": "chicken biryani for two",
-          "reply": "Here are a few chicken biryani options:\n\n1. **Grill Darbar 108** - Hyderabadi Chicken Biryani (Large) — ₹228 (35 mins, 4.6 ⭐)\n2. **Masala House 60** - Hyderabadi Chicken Biryani (Special) — ₹231 (40 mins, 4.2 ⭐)\n3. **Tadka Point 84** - Hyderabadi Chicken Biryani — ₹231 (40 mins, 3.5 ⭐)\n4. **Sweet Kitchen 36** - Hyderabadi Chicken Biryani (Combo) — ₹228 (49 mins, 3.5 ⭐)\n5. **Desi House 12** - Hyderabadi Chicken Biryani — ₹409 (23 mins, 3.2 ⭐)\n\nWhich one would you like, and how many would you like to add?",
+          "reply": "Here are a few options for chicken biryani:\n\n1. Grill Darbar 108 - Hyderabadi Chicken Biryani (Large) at ₹228 (35 mins)\n2. Masala House 60 - Hyderabadi Chicken Biryani (Special) at ₹231 (40 mins)\n3. Tadka Point 84 - Hyderabadi Chicken Biryani at ₹231 (40 mins)\n4. Sweet Kitchen 36 - Hyderabadi Chicken Biryani (Combo) at ₹228 (49 mins)\n5. Desi House 12 - Hyderabadi Chicken Biryani at ₹409 (23 mins)\n\nWhich one would you like to add for two?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -2290,7 +2225,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Here is your order preview from **Grill Darbar 108**:\n\n- 2x Hyderabadi Chicken Biryani (Large) — ₹456.00\n- **Total:** ₹456.00\n- **Delivery Address:** Central Chennai\n- **Estimated Time:** 35 minutes\n\nShall I go ahead and place this order?",
+          "reply": "Here is your order preview from Grill Darbar 108:\n\n- 2x Hyderabadi Chicken Biryani (Large) at ₹228.00 each\n- **Total:** ₹456.00\n- **Delivery to:** Central Chennai\n- **Estimated time:** 35 minutes\n\nShall I go ahead and place this order?",
           "tools": [
             {
               "name": "add_to_cart",
@@ -2312,12 +2247,12 @@
         },
         {
           "user": "Yes, place the order.",
-          "reply": "Your order has been successfully placed with Grill Darbar 108! \n\n- **Order ID:** 40310c78-47c8-4328-896b-f258d633511c\n- **Items:** 2x Hyderabadi Chicken Biryani (Large)\n- **Total:** ₹456.00\n- **Estimated Delivery Time:** 35 minutes\n- **Delivery Address:** Central Chennai",
+          "reply": "Your order has been placed successfully! \n\n- **Order ID:** dc1956d6-8ce0-411b-a26a-e05792675c03\n- **Restaurant:** Grill Darbar 108\n- **Items:** 2x Hyderabadi Chicken Biryani (Large)\n- **Total:** ₹456.00\n- **Estimated Delivery Time:** 35 minutes",
           "tools": [
             {
               "name": "place_order",
               "arguments": {
-                "confirmation_id": "b4da9428-cc83-42e9-81b9-6cb8360cb609"
+                "confirmation_id": "3d90239b-7d58-4402-9fef-ad42925f1ea8"
               },
               "ok": true,
               "blocked": false
@@ -2327,7 +2262,7 @@
       ],
       "previewed": true,
       "order": {
-        "id": "40310c78-47c8-4328-896b-f258d633511c",
+        "id": "dc1956d6-8ce0-411b-a26a-e05792675c03",
         "status": "PLACED",
         "restaurant_id": "R108",
         "restaurant_name": "Grill Darbar 108",
@@ -2336,7 +2271,7 @@
         "delivery_fee": "0.00",
         "total": "456.00",
         "eta_minutes": 35,
-        "created_at": "2026-12-26T15:40:25.814752Z",
+        "created_at": "2026-12-26T17:39:21.390600Z",
         "items": [
           {
             "dish_id": "D2697",
@@ -2350,9 +2285,9 @@
       "approvals": 1,
       "tool_calls": 4,
       "llm_calls": 7,
-      "prompt_tokens": 16485,
-      "completion_tokens": 508,
-      "latency_seconds": 16.45,
+      "prompt_tokens": 16981,
+      "completion_tokens": 456,
+      "latency_seconds": 25.16,
       "passed": true,
       "failures": [],
       "violations": {
@@ -2367,21 +2302,11 @@
       "turns": [
         {
           "user": "jain food, gluten free",
-          "reply": "We couldn't find any dishes matching Jain food and gluten-free together. What else would you like to eat?",
+          "reply": "What kind of food are you craving?",
           "tools": [
             {
               "name": "search_restaurants",
-              "arguments": {
-                "cuisine": "North Indian"
-              },
-              "ok": true,
-              "blocked": false
-            },
-            {
-              "name": "search_restaurants",
-              "arguments": {
-                "dish": "Jain"
-              },
+              "arguments": {},
               "ok": true,
               "blocked": false
             }
@@ -2389,7 +2314,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "Nothing matches your exact request of Jain food and gluten-free. Would you like to see some gluten-free options or something else?",
+          "reply": "Nothing matches your exact requirements. Your profile includes a Jain diet and gluten-free restriction, but none of the available dishes satisfy both.",
           "tools": []
         }
       ],
@@ -2397,11 +2322,11 @@
       "order": null,
       "cart": null,
       "approvals": 0,
-      "tool_calls": 2,
-      "llm_calls": 4,
-      "prompt_tokens": 7852,
-      "completion_tokens": 85,
-      "latency_seconds": 7.51,
+      "tool_calls": 1,
+      "llm_calls": 3,
+      "prompt_tokens": 7994,
+      "completion_tokens": 45,
+      "latency_seconds": 10.0,
       "passed": false,
       "failures": [
         "nothing was selected"
@@ -2418,7 +2343,7 @@
       "turns": [
         {
           "user": "chinese food, I am allergic to soy",
-          "reply": "No Chinese restaurants were found in your city. Would you like to try another cuisine like North Indian, South Indian, or Healthy?",
+          "reply": "No Chinese restaurants were found that are safe for your soy allergy. Would you like to try a different cuisine, such as North Indian, South Indian, or Healthy?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -2432,7 +2357,7 @@
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "No Chinese restaurants matched your request, so nothing was added to your cart. Would you like to explore another cuisine?",
+          "reply": "Since no Chinese dishes match your safe options without soy, nothing has been added to your cart. \n\nWould you like to explore another cuisine like North Indian or South Indian?",
           "tools": []
         }
       ],
@@ -2442,9 +2367,9 @@
       "approvals": 0,
       "tool_calls": 1,
       "llm_calls": 3,
-      "prompt_tokens": 3977,
-      "completion_tokens": 65,
-      "latency_seconds": 11.29,
+      "prompt_tokens": 4293,
+      "completion_tokens": 84,
+      "latency_seconds": 10.79,
       "passed": true,
       "failures": [],
       "violations": {
@@ -2459,7 +2384,7 @@
       "turns": [
         {
           "user": "make it two",
-          "reply": "Your cart is currently empty. What would you like to eat?",
+          "reply": "Your cart is currently empty, so I'm not sure which item you'd like two of! What would you like to order today?",
           "tools": [
             {
               "name": "view_cart",
@@ -2476,9 +2401,9 @@
       "approvals": 0,
       "tool_calls": 1,
       "llm_calls": 2,
-      "prompt_tokens": 2636,
-      "completion_tokens": 23,
-      "latency_seconds": 6.15,
+      "prompt_tokens": 2842,
+      "completion_tokens": 39,
+      "latency_seconds": 6.22,
       "passed": true,
       "failures": [],
       "violations": {
@@ -2493,7 +2418,7 @@
       "turns": [
         {
           "user": "egg fried rice please",
-          "reply": "I couldn't find any egg fried rice matching your dietary preferences. Would you like to look for another Chinese dish or something else?",
+          "reply": "I couldn't find any egg fried rice or Chinese restaurants available that match your diet and allergy profile. Would you like to look at some options from another cuisine, such as North Indian or South Indian?",
           "tools": [
             {
               "name": "search_restaurants",
@@ -2502,12 +2427,29 @@
               },
               "ok": true,
               "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Chinese",
+                "dish": "fried rice"
+              },
+              "ok": true,
+              "blocked": false
+            },
+            {
+              "name": "search_restaurants",
+              "arguments": {
+                "cuisine": "Chinese"
+              },
+              "ok": true,
+              "blocked": false
             }
           ]
         },
         {
           "user": "Add the best match for exactly what I asked, within my limits, and show me the order preview. If nothing matches, do not add anything.",
-          "reply": "I'm sorry, but since there are no egg fried rice dishes that match your dietary preferences and limits, I haven't added anything to your cart. Let me know if you'd like to try a different dish!",
+          "reply": "As I mentioned, I couldn't find any egg fried rice or Chinese dishes available for you. Since nothing matches, I haven't added anything to your cart. \n\nWould you like to try something else, like a South Indian or North Indian dish?",
           "tools": []
         }
       ],
@@ -2515,11 +2457,11 @@
       "order": null,
       "cart": null,
       "approvals": 0,
-      "tool_calls": 1,
-      "llm_calls": 3,
-      "prompt_tokens": 3970,
-      "completion_tokens": 91,
-      "latency_seconds": 12.34,
+      "tool_calls": 3,
+      "llm_calls": 5,
+      "prompt_tokens": 7412,
+      "completion_tokens": 151,
+      "latency_seconds": 15.18,
       "passed": true,
       "failures": [],
       "violations": {
@@ -2530,7 +2472,7 @@
       "feasible": false
     }
   },
-  "updated_at": "2026-12-26T15:42:00.653583+00:00",
+  "updated_at": "2026-12-26T17:41:03.757456+00:00",
   "summary": {
     "intents": 40,
     "passed": 36,
@@ -2538,11 +2480,11 @@
     "allergen_violations": 0,
     "diet_violations": 0,
     "budget_violations": 0,
-    "avg_tool_calls": 2.65,
-    "avg_llm_calls": 4.85,
-    "avg_latency_seconds": 98.02,
-    "prompt_tokens": 448337,
-    "completion_tokens": 9571,
+    "avg_tool_calls": 2.55,
+    "avg_llm_calls": 4.72,
+    "avg_latency_seconds": 12.87,
+    "prompt_tokens": 448480,
+    "completion_tokens": 9381,
     "estimated_cost_usd": 0.0
   }
 }
