@@ -1,11 +1,13 @@
 """Any provider with an OpenAI-compatible /chat/completions endpoint."""
 
 import asyncio
+import logging
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 import httpx
 
+logger = logging.getLogger(__name__)
 Message = dict[str, Any]
 
 
@@ -41,10 +43,16 @@ class OpenAICompatibleLLM:
         for attempt in range(1, self.max_attempts + 1):
             try:
                 response = await self.client.post(self.url, json=body, headers=self.headers)
-            except httpx.HTTPError:
-                raise LLMError("Could not reach the language model") from None
+            except httpx.HTTPError as error:
+                if attempt == self.max_attempts:
+                    raise LLMError("Could not reach the language model") from None
+                logger.warning("Model unreachable (%s), retrying", type(error).__name__)
+                await asyncio.sleep(5 * attempt)
+                continue
             if response.status_code in self.RETRY_STATUSES and attempt < self.max_attempts:
-                await asyncio.sleep(_delay(response, attempt))
+                delay = _delay(response, attempt)
+                logger.warning("Model returned %s, waiting %.0fs", response.status_code, delay)
+                await asyncio.sleep(delay)
                 continue
             if response.status_code == 429:
                 raise LLMError("The model's rate limit is used up. Try again later.")
