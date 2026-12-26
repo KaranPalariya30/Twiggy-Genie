@@ -27,8 +27,8 @@ from genie_agent.orchestrator import GenieAgent
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "evals" / "reports" / "results.json"
-PREVIEW = ("Yes, go ahead. Pick the best match in the quantity I asked for, add it to my cart "
-           "and show me the order preview.")
+PREVIEW = ("Add the best match for exactly what I asked, within my limits, and show me the "
+           "order preview. If nothing matches, do not add anything.")
 CONFIRM = "Yes, place the order."
 
 
@@ -104,6 +104,20 @@ async def main(args: argparse.Namespace) -> None:
     raw = ROOT / "data" / "raw"
     intents = json.loads((raw / "intents.json").read_text(encoding="utf-8-sig"))
     dishes = {d["id"]: d for d in json.loads((raw / "dishes.json").read_text(encoding="utf-8-sig"))}
+    restaurants = {r["id"]: r for r in json.loads(
+        (raw / "restaurants.json").read_text(encoding="utf-8-sig"))}
+    if args.rescore:  # re-judge saved conversations; no model calls, nothing overwritten
+        saved = json.loads(args.rescore.read_text(encoding="utf-8"))["results"]
+        scores = []
+        for intent in intents:
+            run = saved.get(str(intent["id"]))
+            if run:
+                score = evaluate(intent, run, dishes, restaurants)
+                scores.append({**run, **score})
+                if not score["passed"]:
+                    print(f"{intent['id']:>3} FAIL {'; '.join(score['failures'])}")
+        print(json.dumps(summarize(scores, 0, 0), indent=2))
+        return
     llm = PacedLLM(OpenAICompatibleLLM(
         settings.llm_base_url, settings.llm_api_key.get_secret_value(), settings.llm_model
     ), args.rpm)
@@ -125,7 +139,7 @@ async def main(args: argparse.Namespace) -> None:
         except Exception as error:  # report and continue; it is retried on the next run
             print(f"Intent {intent['id']} crashed: {type(error).__name__}: {error}")
             continue
-        score = evaluate(intent, run, dishes)
+        score = evaluate(intent, run, dishes, restaurants)
         data["results"][str(intent["id"])] = {"text": intent["text"], **run, **score}
         data["updated_at"] = datetime.now(UTC).isoformat()
         data["summary"] = summarize(list(data["results"].values()),
@@ -140,6 +154,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Evaluate Genie on the sample intents")
     parser.add_argument("--rpm", type=float, default=10, help="model requests per minute")
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--rescore", type=Path, help="re-judge a saved results file")
     parser.add_argument("--fresh", action="store_true", help="discard saved results")
     parser.add_argument("--input-price", type=float, default=0, help="USD per million tokens")
     parser.add_argument("--output-price", type=float, default=0)
