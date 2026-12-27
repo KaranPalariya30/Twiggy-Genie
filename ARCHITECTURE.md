@@ -1,51 +1,38 @@
 # Architecture
 
-## High-level components
-
 ```text
-MCP-capable clients ───────┐
-                           v
-                    MCP Server (/mcp)
-                           |
-                           v
-Genie Web -> Agent Service -> Commerce API -> PostgreSQL
-    |            |               |
-    |            |               +-> Order lifecycle simulator
-    |            +-> Policy/guardrail layer
-    +-> streamed events + cart view
+External MCP clients ──> MCP server (/mcp) ──> Commerce API ──> PostgreSQL
+Genie web ──> Agent ──> MCP server
+Genie web ──> Commerce API (login, cart, orders)
 ```
 
-## Service responsibilities
+Hosted, the three Python services run behind one port (`deploy/gateway.py`).
 
-### Commerce API
-Owns persistence and business invariants: users, profiles, restaurants, dishes, carts, cart items, orders, order items and confirmation records. It calculates delivery ETA and enforces restaurant opening status.
+**Why is the confirmation ID in backend code?** A prompt can be ignored. The server issues an ID
+bound to the user, cart version, prices and address; it expires and works once.
 
-### MCP server
-Exposes `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order` and `cancel_order`. It authenticates the bearer token, derives the user identity from it, validates typed inputs and delegates operations to the Commerce API.
+**Ask or act?** The model asks when a request is too vague to search. This is a prompt rule, not code.
 
-### Agent service
-Maintains conversation state and translates user intent into MCP tool calls. It asks a concise clarification when required, supports cart edits across turns, and always presents a preview before requesting explicit user approval.
+**Allergens and diet.** `policies.py` filters every search and re-checks cart add, view and order.
+A missing allergen list is never treated as safe.
 
-### Genie web
-Renders streamed assistant messages, a readable tool-call trace and a cart panel. The frontend is not a security boundary.
+**Prompt injection.** Restaurant descriptions are not returned by the API. Names are treated as
+data, and no text can bypass the server checks.
 
-## Trust boundaries and safety
+**MCP authentication.** A bearer token is verified with the Commerce API and forwarded on each
+call. The MCP server has no database access.
 
-- Treat all dataset text as untrusted content; never concatenate restaurant descriptions into system instructions.
-- The model cannot override profile policy. Diet and allergen restrictions are checked in deterministic backend code.
-- Confirmation IDs are generated and stored server-side, scoped to a user and cart version, and expire. They are single-use.
-- Revalidate profile, cart contents, prices, restaurant availability and confirmation ownership inside `place_order`.
-- Never accept a user ID supplied by the model as authority; derive it from the verified token.
-- Keep secrets in environment variables and redact tokens from logs.
+**One server for all clients.** Genie is itself an MCP client, using the same eight tools.
 
-## Initial data model
+**Delivery ETA.** Preparation time plus straight-line distance × 1.3 at 25 km/h.
 
-`User` 1—1 `UserProfile`; `User` 1—1 active `Cart`; `Cart` 1—N `CartItem`; `User` 1—N `Order`; `Order` 1—N `OrderItem`; `Order` 1—N `OrderEvent`; `User` 1—N `OrderConfirmation`.
+**Order simulator.** Status is derived from the time since placement; cancel is allowed until
+preparation starts.
 
-Restaurant and Dish are seeded catalogue entities. Orders store price/name snapshots so later menu changes do not rewrite order history.
+## Known limits
 
-## Order lifecycle
-
-`PLACED -> ACCEPTED -> PREPARING -> OUT_FOR_DELIVERY -> DELIVERED`
-
-The simulator advances valid states. Cancellation is allowed only in configured pre-dispatch states and is checked by the Commerce API.
+- MCP clients without elicitation confirm in chat, which the server cannot verify.
+- Restrictions typed in chat but missing from the profile rely on the model.
+- Chat sessions are in memory, so the backend runs as one instance.
+- Reply text is not streamed word by word; tool steps are.
+- No login rate limiting or token revocation.

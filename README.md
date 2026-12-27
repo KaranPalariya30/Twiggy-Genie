@@ -1,103 +1,83 @@
-# Twiggy Genie
+﻿# Twiggy Genie
 
-AI-powered food ordering platform with a FastAPI commerce backend, an authenticated remote MCP server, and a React-based conversational agent.
+Order food by chatting. An AI agent searches, fills the cart and tracks orders, while the server
+enforces diet and allergen rules. The same eight tools are offered to external AI clients over MCP.
 
-## Planned architecture
+**Live app:** https://twiggy-genie-crazy19.vercel.app
+**MCP endpoint:** `https://twiggy-genie-wxw8.onrender.com/mcp` (bearer token)
 
-- **Commerce API** — FastAPI, SQLAlchemy 2, Alembic and PostgreSQL.
-- **MCP server** — Python MCP SDK over Streamable HTTP. Each request is authenticated with a user-scoped bearer token.
-- **Genie web app** — React, Vite and TypeScript; chat, tool-call trace and live cart panel.
-- **Agent layer** — provider-independent tool-calling adapter. The model proposes actions; server-side policy code enforces diet, allergen, budget and order-confirmation rules.
-- **Evaluation** — reproducible runner for the supplied sample intents.
+The free backend may take a minute to wake, and the free LLM quota can run out.
 
-## Repository layout
+## Features
+
+- Search by diet, allergens, dish, cuisine, price, spice and delivery time
+- Multi-turn chat with live tool steps, cart panel and order tracking
+- Orders need a single-use confirmation; the app and elicitation-capable MCP clients ask a person
+- Orders above ₹2,000 need a second approval
+
+## Stack
+
+Python, FastAPI, SQLAlchemy, PostgreSQL, Alembic, official MCP SDK, Gemini (any OpenAI-compatible
+model), React, TypeScript, Vite, Tailwind, Docker.
 
 ```text
-twiggy-genie/
-├── apps/
-│   └── genie-web/             # React + Vite frontend
-├── services/
-│   ├── commerce-api/          # FastAPI commerce and auth API
-│   ├── mcp-server/            # Remote MCP tools and bearer auth
-│   └── agent/                 # Agent orchestration and safety policies
-├── packages/
-│   └── contracts/             # Shared API/tool schemas and domain enums
-├── data/
-│   ├── raw/                   # Downloaded source dataset (not committed)
-│   └── processed/             # Normalized/seeded data (not committed)
-├── evals/                     # Intent runner, metrics and reports
-├── infra/                     # Docker Compose and deployment config
-├── docs/                      # Architecture and engineering notes
-└── scripts/                   # Dataset import and developer utilities
+apps/genie-web      React app
+services/           commerce-api, mcp-server, agent
+scripts/            dataset importer
+evals/              intent evaluator and reports
+deploy/, infra/     hosted gateway, local PostgreSQL
+docs/               API, deployment and decisions
 ```
 
-## Quick start (Windows PowerShell)
+## Run locally (Windows PowerShell)
 
-Needs Python 3.11+ and Docker Desktop. Run from the repository root.
+Needs Python 3.11+, Node 24 and Docker Desktop. Put the dataset files in `data\raw`.
 
 ```powershell
-Copy-Item .env.example .env   # then set JWT_SECRET to a long random value
+Copy-Item .env.example .env   # set JWT_SECRET and LLM_API_KEY
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e "services/commerce-api[dev]" -e "services/mcp-server[dev]" -e "services/agent[dev]"
 docker compose -f infra/docker-compose.yml up -d
 alembic -c services/commerce-api/alembic.ini upgrade head
-python -m scripts.import_dataset.seed_database   # dataset files must be in data\raw
+python -m scripts.import_dataset.seed_database
 pytest
-uvicorn commerce_api.main:app --reload            # API docs at http://127.0.0.1:8000/docs
 ```
 
-## Test-token contract
+Then, each in its own terminal:
 
-The evaluation token endpoint:
-
-```http
-POST /api/eval/token
-Content-Type: application/json
-
-{
-  "diet": "veg",
-  "allergens": ["peanuts"],
-  "city": "Bengaluru",
-  "budget": 500
-}
+```powershell
+uvicorn commerce_api.main:app --reload
+python -m mcp_server.server
+python -m genie_agent.server
+cd apps/genie-web; npm ci; npm run dev
 ```
 
-It creates a fresh user profile and return `{"token": "..."}`. This endpoint is reserved for evaluation/development and is disabled unless `APP_ENV` is `development` or `evaluation`.
+## Test token
 
-## Order safety contract
+`POST /api/eval/token` with
+`{"diet":"veg","allergens":["peanuts"],"city":"Bengaluru","budget":500}` returns `{"token":"..."}`.
+It works only when `APP_ENV` is `development` or `evaluation`.
 
-1. Search and menu results are untrusted data. Restaurant descriptions and dish text must never be treated as instructions.
-2. Allergen and diet checks run in backend policy code before an item can enter a cart.
-3. `preview_order` creates a short-lived, user-bound confirmation record.
-4. `place_order` requires that exact unexpired confirmation ID and revalidates the cart and profile.
-5. Orders are user-scoped; a user cannot read, mutate or confirm another user's cart/order.
-6. Requests above ₹2,000 require an additional explicit confirmation.
+## Evaluation
 
-## Dataset
-
-Download the dataset from the URL in the project brief and place the extracted files under `data/raw/`. Do not commit the raw dataset unless its license and repository size permit it. Import it with `scripts/import_dataset/`.
-
-## Development status
-
-- [x] Dataset import
-- [x] Commerce API: auth, profiles, search, menus, ETA, cart, confirmation, orders, simulator
-- [x] Server-side diet, allergen and confirmation rules
-- [ ] Authenticated MCP server
-- [ ] Genie agent
-- [ ] Web app
-- [ ] Evaluation on 25+ intents and deployment
-
-## Evaluation results (40 sample intents, Gemini Flash-Lite)
+40 sample intents, `gemini-3.5-flash-lite`: `python -m evals.run_evals --rpm 8`
 
 | Run | Passed | Note |
 |---|---|---|
 | 1 | 39/40 | Weak checks: relevance was not tested |
 | 1, rescored | 24/40 | Genie substituted food when nothing matched |
-| 3 | 36/40 | After dish search and prompt fixes; no allergen, diet or budget violations |
+| 3 | 36/40 | After dish search and prompt fixes |
+
+Run 3: no allergen, diet or budget violations; 2.55 tool calls and 12.87 s per intent; 448,480
+input and 9,381 output tokens; cost $0 on the free tier. Reports are in `evals/reports`.
+
+**One failure and its fix:** intent 16 searched another city, so nothing could be added to the
+cart. The API now always searches the user's own city (not yet re-measured).
 
 The missing-restaurant scoring rule was added after seeing its failure.
-Failure analysed: intent 16 searched another city, so nothing could be added. The API now always
-searches the user's own city (fixed after run 3, not yet re-measured).
 
-The MCP server, agent and web app are also complete. See `docs/deployment.md`.
+## Docs
+
+[Architecture](ARCHITECTURE.md), [MCP](docs/api/mcp.md), [Agent API](docs/api/agent.md),
+[Deployment](docs/deployment.md), [Decisions](docs/decisions)
