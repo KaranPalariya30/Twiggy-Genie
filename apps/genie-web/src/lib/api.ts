@@ -46,11 +46,12 @@ export async function decide(token: string, approvalId: string, approve: boolean
 
 /** Cart and order calls go straight to the Commerce API, which checks everything again. */
 export async function commerce<T>(token: string, path: string, method = "GET", body?: unknown): Promise<T> {
-  const response = await fetch(`${API}/api${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+const response = await fetch(`${API}/api${cleanPath}`, {
+  method,
+  headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+  body: body ? JSON.stringify(body) : undefined,
+});
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     const detail = data?.detail;
