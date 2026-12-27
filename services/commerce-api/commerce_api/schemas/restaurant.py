@@ -22,6 +22,7 @@ class SearchQuery(_DishFilters):
     city: CityName | None = None
     cuisine: str | None = Field(default=None, max_length=60)
     name: str | None = Field(default=None, max_length=120)
+    dish: str | None = Field(default=None, max_length=80)  # words in the dish name
     min_rating: float | None = Field(default=None, ge=0, le=5)
     limit: int = Field(default=10, ge=1, le=20)
 

@@ -1,14 +1,19 @@
 @import "tailwindcss";
 @theme {
-  --color-leaf: #14513d;
-  --color-chili: #c8321f;
+  --color-leaf: #c2410c;
+  --color-chili: #a4161a;
   --color-mint: #eef5f0;
-  --color-ink: #17231e;
+  --color-ink: #2b1a12;
   --color-haldi: #f2b705;
 }
-body { background: var(--color-mint); color: var(--color-ink); font-family: "Segoe UI", system-ui, sans-serif; }
+body { min-height: 100dvh; background: radial-gradient(circle at 10% 0%, #ffe8b3, transparent 40%), radial-gradient(circle at 90% 100%, #ffd2c7, transparent 45%), #fffaf2; color: var(--color-ink); font-family: "Segoe UI", system-ui, sans-serif; }
 input, select, button { font: inherit; }
 :focus-visible { outline: 3px solid var(--color-haldi); outline-offset: 2px; }
-.field { width: 100%; border: 1px solid #b9ccc1; border-radius: 8px; padding: 8px 12px; background: white; }
+.field { width: 100%; border: 1px solid #ecd5c3; border-radius: 999px; padding: 8px 12px; background: white; }
 .btn { border-radius: 8px; padding: 8px 16px; font-weight: 600; background: var(--color-leaf); color: white; }
 .btn:disabled { opacity: .5; }
+.brand { background: linear-gradient(90deg, #c2410c, #f29f05); -webkit-background-clip: text; color: transparent; }
+.card { background: rgb(255 255 255 / .9); border: 1px solid #f4e2d3; border-radius: 20px; box-shadow: 0 12px 32px rgb(120 50 10 / .08); }
+.btn { border-radius: 999px; box-shadow: 0 4px 12px rgb(194 65 12 / .3); cursor: pointer; }
+.chip { border: 1px solid #f0cdb8; border-radius: 999px; padding: 6px 14px; background: white; cursor: pointer; }
+.chip:hover { border-color: var(--color-leaf); color: var(--color-leaf); }

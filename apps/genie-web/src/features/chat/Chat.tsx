@@ -86,7 +86,17 @@ export default function Chat({ token, onLogout }: { token: string; onLogout: () 
         <button className="underline" onClick={onLogout}>Log out</button>
       </header>
       <div className="flex-1 space-y-3 overflow-y-auto pb-4" aria-live="polite">
-        {!items.length && <p>Try “Find spicy vegetarian food under ₹300 in 30 minutes”.</p>}
+        {!items.length && (
+          <div className="card p-6 text-center">
+            <p className="text-4xl">🍛</p>
+            <h2 className="my-2 text-xl font-bold">What are you craving?</h2>
+            <div className="flex flex-wrap justify-center gap-2">
+              {["Spicy vegetarian food under ₹300", "Something light in 30 minutes", "A dessert under ₹150", "Show my cart"].map((s) => (
+                <button key={s} type="button" className="chip" onClick={() => setInput(s)}>{s}</button>
+              ))}
+            </div>
+          </div>
+        )}
         {items.map((item, i) =>
           item.type === "preview" ? (
             <section key={i} aria-label="Order preview" className="rounded-lg border-2 border-leaf bg-white p-3">

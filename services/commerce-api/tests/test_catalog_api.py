@@ -82,6 +82,12 @@ def test_closed_restaurant_is_not_orderable(client: TestClient, headers: dict[st
     assert body["orderable"] is False
 
 
+def test_dish_name_and_singular_cuisine(client: TestClient, headers: dict[str, str]) -> None:
+    assert search(client, headers, dish="t-ok")["total"] == 1
+    assert search(client, headers, dish="biryani")["total"] == 0
+    assert search(client, headers, cuisine="test")["total"] == 1
+
+
 def test_eta_limit(client: TestClient, headers: dict[str, str]) -> None:
     assert search(client, headers, max_eta=9)["total"] == 0
     assert search(client, headers, max_eta=10)["total"] == 1

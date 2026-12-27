@@ -17,6 +17,7 @@ def register(server: MCPServer, commerce: Commerce) -> None:
         city: str | None = None,
         cuisine: str | None = None,
         name: str | None = None,
+        dish: str | None = None,
         veg_only: bool = False,
         max_price: float | None = None,
         min_spice: int | None = None,
@@ -26,9 +27,11 @@ def register(server: MCPServer, commerce: Commerce) -> None:
         offset: int = 0,
     ) -> RestaurantPage:
         """Find open restaurants with dishes that are safe for this user's diet and allergies.
-        max_price is per dish in rupees, spice is 0 to 5, max_eta is delivery minutes."""
+        dish searches dish names (e.g. "chicken biryani"); name is the restaurant's name.
+        cuisine is one of: North Indian, South Indian, Chinese, Desserts, Street Food,
+        Healthy, Seafood and others. max_price is per dish in rupees, spice is 0 to 5, max_eta is delivery minutes."""
         values: dict[str, Any] = dict(
-            city=city, cuisine=cuisine, name=name, veg_only=veg_only, max_price=max_price,
+            city=city, cuisine=cuisine, name=name, dish=dish, veg_only=veg_only, max_price=max_price,
             min_spice=min_spice, max_spice=max_spice, max_eta=max_eta,
             min_rating=min_rating, offset=offset,
         )

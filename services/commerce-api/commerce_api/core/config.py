@@ -31,6 +31,14 @@ class Settings(BaseSettings):
     road_distance_factor: float = Field(default=1.3, ge=1)
     enforce_opening_hours: bool = False  # is_open is always enforced
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def use_psycopg(cls, value: str) -> str:
+        for prefix in ("postgres://", "postgresql://"):
+            if str(value).startswith(prefix):
+                return "postgresql+psycopg://" + str(value)[len(prefix):]
+        return value
+
     @field_validator("jwt_secret")
     @classmethod
     def strong_secret(cls, value: SecretStr) -> SecretStr:

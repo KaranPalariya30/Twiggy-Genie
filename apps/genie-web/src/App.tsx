@@ -37,8 +37,9 @@ function Login({ onToken }: { onToken: (token: string) => void }) {
   }
 
   return (
-    <main className="mx-auto max-w-sm px-4 py-12">
-      <h1 className="text-4xl font-black text-leaf">Twiggy Genie</h1>
+    <main className="card mx-auto my-8 max-w-md p-8">
+      <p className="text-5xl">🧞</p>
+      <h1 className="brand text-4xl font-black">Twiggy Genie</h1>
       <p className="mb-6 mt-1">Say what you want to eat. You approve every order.</p>
       <form onSubmit={submit} className="space-y-3">
         <input className="field" name="email" type="email" placeholder="Email" aria-label="Email" required />

@@ -87,3 +87,17 @@ Download the dataset from the URL in the project brief and place the extracted f
 - [ ] Genie agent
 - [ ] Web app
 - [ ] Evaluation on 25+ intents and deployment
+
+## Evaluation results (40 sample intents, Gemini Flash-Lite)
+
+| Run | Passed | Note |
+|---|---|---|
+| 1 | 39/40 | Weak checks: relevance was not tested |
+| 1, rescored | 24/40 | Genie substituted food when nothing matched |
+| 3 | 36/40 | After dish search and prompt fixes; no allergen, diet or budget violations |
+
+The missing-restaurant scoring rule was added after seeing its failure.
+Failure analysed: intent 16 searched another city, so nothing could be added. The API now always
+searches the user's own city (fixed after run 3, not yet re-measured).
+
+The MCP server, agent and web app are also complete. See `docs/deployment.md`.

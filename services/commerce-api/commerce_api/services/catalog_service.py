@@ -93,13 +93,15 @@ def _samples(matching: list[Dish], count: int = 3) -> list[DishSample]:
 
 
 def search_restaurants(db: Session, user: User, query: SearchQuery) -> RestaurantPage:
-    location = resolve_location(db, user, query.city)
+    location = resolve_location(db, user, user.profile.city or query.city)  # own city only
     if location is None:
         return RestaurantPage(total=0, location_source="city_centre", results=[])
 
     statement = select(Restaurant).where(Restaurant.city == location.city)
     if query.cuisine:
-        statement = statement.where(func.lower(Restaurant.cuisine) == query.cuisine.lower())
+        statement = statement.where(  # "dessert" should find "Desserts"
+            func.lower(Restaurant.cuisine).in_([query.cuisine.lower(), f"{query.cuisine.lower()}s"])
+        )
     if query.name:
         statement = statement.where(Restaurant.name.icontains(query.name, autoescape=True))
     if query.min_rating is not None:
@@ -110,10 +112,13 @@ def search_restaurants(db: Session, user: User, query: SearchQuery) -> Restauran
         if is_accepting_orders(r.is_open, r.opens_at, r.closes_at)
     ]
 
+    dish_filters = _dish_filters(user, query)
+    if query.dish:
+        dish_filters.append(Dish.name.icontains(query.dish, autoescape=True))
     dishes: defaultdict[str, list[Dish]] = defaultdict(list)
     statement = (
         select(Dish)
-        .where(Dish.restaurant_id.in_([r.id for r in restaurants]), *_dish_filters(user, query))
+        .where(Dish.restaurant_id.in_([r.id for r in restaurants]), *dish_filters)
         .order_by(Dish.rating.desc(), Dish.price, Dish.id)
     )
     for dish in db.scalars(statement):

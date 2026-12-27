@@ -1,5 +1,5 @@
-const API = "http://127.0.0.1:8000";
-const AGENT = "http://127.0.0.1:8002";
+const API = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+const AGENT = import.meta.env.VITE_AGENT_URL ?? "http://127.0.0.1:8002";
 
 async function send(url: string, body: unknown, token?: string): Promise<Response> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
