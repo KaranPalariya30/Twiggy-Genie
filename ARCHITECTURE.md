@@ -29,6 +29,38 @@ call. The MCP server has no database access.
 **Order simulator.** Status is derived from the time since placement; cancel is allowed until
 preparation starts.
 
+## Data model
+
+```mermaid
+erDiagram
+  users ||--|| user_profiles : has
+  users ||--o{ addresses : saves
+  users ||--o| carts : owns
+  users ||--o{ order_confirmations : gets
+  users ||--o{ orders : places
+  restaurants ||--o{ dishes : serves
+  carts ||--o{ cart_items : contains
+  dishes ||--o{ cart_items : "added as"
+  restaurants ||--o{ orders : receives
+  order_confirmations ||--o| orders : authorises
+  orders ||--o{ order_items : contains
+  orders ||--o{ order_events : records
+```
+
+Dishes keep veg type, Jain flag, spice, allergens and price. A cart has a version number. Orders
+copy names and prices, so history does not change when the menu does.
+
+## Trade-offs
+
+| Choice | Gain | Cost |
+|---|---|---|
+| SQL filtering, no vector search | Exact, testable safety rules | No fuzzy "something nice" search |
+| Confirmation stored in PostgreSQL | Single use, survives restarts | Extra table and round trip |
+| Chat sessions in memory, no Redis | Fewer moving parts | One instance; lost on restart |
+| Three services behind one gateway | One free web service | They scale and fail together |
+| Status computed from time | No background worker | Simulated, updates when viewed |
+| Elicitation with chat fallback | Works with more MCP clients | Fallback approval is unverifiable |
+
 ## Known limits
 
 - MCP clients without elicitation confirm in chat, which the server cannot verify.

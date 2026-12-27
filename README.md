@@ -1,4 +1,4 @@
-﻿# Twiggy Genie
+# Twiggy Genie
 
 Order food by chatting. An AI agent searches, fills the cart and tracks orders, while the server
 enforces diet and allergen rules. The same eight tools are offered to external AI clients over MCP.
@@ -14,6 +14,37 @@ The free backend may take a minute to wake, and the free LLM quota can run out.
 - Multi-turn chat with live tool steps, cart panel and order tracking
 - Orders need a single-use confirmation; the app and elicitation-capable MCP clients ask a person
 - Orders above ₹2,000 need a second approval
+
+## Test login
+
+On the live app: `demo@example.com` / `genie-demo-2026` (vegetarian, Bengaluru, peanut allergy).
+It is a shared, throwaway account. You can also register your own.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Commerce API, auth, dataset import, delivery ETA | Done |
+| MCP server with the eight required tools | Done |
+| Multi-turn agent, confirmation and safety rules | Done |
+| Web app: chat, tool steps, cart, approval, tracking | Done |
+| Evaluation on 40 intents, deployment | Done (36/40) |
+| Word-by-word reply streaming | Not done: tool steps stream, replies arrive whole |
+| Allergen filter for restrictions only typed in chat | Not done |
+| CI pipeline, frontend tests, preference memory, voice | Not done |
+
+## AI usage log
+
+I used Claude as a coding assistant throughout.
+
+| Area | What Claude did | What I did |
+|---|---|---|
+| Design | Proposed architecture and safety design | Wrote the requirements, chose between options |
+| Code, tests, docs | Wrote most of them, step by step | Ran them locally, reported errors, committed |
+| Evaluation | Wrote the scorer and analysed failures | Ran the evaluations on my Gemini key |
+| Deployment | Wrote the Docker and gateway setup and guide | Deployed to Neon, Render and Vercel |
+
+Inside the product, Gemini chooses the tools; safety rules are ordinary code.
 
 ## Stack
 
